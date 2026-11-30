@@ -398,5 +398,37 @@
 
   $$('.cv').forEach(initCanvas);
   $$('.cv-mini').forEach(initMini);
+
+  /* under each mini canvas: a strip of the screens it holds; each opens in the page's image viewer ([data-av]) */
+  function esc(t) { return String(t || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  function initShots(host) {
+    var board = doc.getElementById(host.getAttribute('data-board') || 'board'); if (!board) return;
+    var seen = {}, items = [];
+    (host.getAttribute('data-secs') || '').split(',').forEach(function (id) {
+      var sec = board.querySelector('[id="' + id.trim() + '"]'); if (!sec) return;
+      $$('img', sec).forEach(function (im) {
+        var ru = im.getAttribute('data-src-ru') || im.getAttribute('src'); if (!ru || seen[ru]) return;
+        seen[ru] = 1;
+        items.push({ru: ru, en: im.getAttribute('data-src-en') || ru, tru: im.getAttribute('data-alt-ru') || im.getAttribute('alt') || '', ten: im.getAttribute('data-alt-en') || im.getAttribute('alt') || ''});
+      });
+    });
+    if (!items.length) return;
+    var en = doc.documentElement.classList.contains('lang-en');
+    var wrap = doc.createElement('div'); wrap.className = 'shots';
+    wrap.innerHTML = '<span class="shots-l"><span data-lang="ru">Экраны крупно</span><span data-lang="en">Screens up close</span></span><ul class="shots-g">' +
+      items.map(function (it) {
+        return '<li><button type="button" class="shot" data-av data-full="' + esc(it.ru) + '" data-full-en="' + esc(it.en) + '" data-title-ru="' + esc(it.tru) + '" data-title-en="' + esc(it.ten) + '">' +
+          '<span class="shot-th"><img loading="lazy" decoding="async" alt="" src="' + esc(en ? it.en : it.ru) + '" data-src-ru="' + esc(it.ru) + '" data-src-en="' + esc(it.en) + '"></span>' +
+          '<span class="shot-t"><span data-lang="ru">' + esc(it.tru) + '</span><span data-lang="en">' + esc(it.ten) + '</span></span></button></li>';
+      }).join('') + '</ul>';
+    var bar = host.parentNode.querySelector('.mini-b');
+    var after = (bar && (host.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING)) ? bar : host;
+    after.insertAdjacentElement('afterend', wrap);
+  }
+  $$('.cv-mini').forEach(initShots);
+  doc.addEventListener('langchange', function () {
+    var en = doc.documentElement.classList.contains('lang-en');
+    $$('.shot-th img').forEach(function (im) { im.src = im.getAttribute(en ? 'data-src-en' : 'data-src-ru'); });
+  });
   $$('.mt-tree').forEach(initTree);
 })();

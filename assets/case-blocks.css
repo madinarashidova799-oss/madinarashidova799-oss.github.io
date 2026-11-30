@@ -303,3 +303,86 @@
 .cv-zoom-c button:last-child{font-size:15px;padding:0 18px}
 .cv-zoom-c button:active{background:rgba(255,255,255,.16)}
 .cv-zoom-c button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+/* expected effect: two tinted panels, plain lists */
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.fx-c{padding:26px 28px 28px;border-radius:8px;background:#F4F4F1}
+.fx-c.fx-b{background:#E9F4EC}
+.fx-h{margin:0 0 16px;font:600 16px/1.3 var(--sans,"Golos Text",system-ui,sans-serif);color:var(--cb-ink,#151515)}
+.fx-l{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fx-l li{position:relative;padding-left:20px;font:400 17px/1.5 var(--sans,"Golos Text",system-ui,sans-serif);color:#262626;overflow-wrap:normal;word-break:normal;hyphens:none}
+.fx-l li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--cb-ink,#151515)}
+.fx-b .fx-l li::before{background:var(--cb-green,#21A038)}
+@media (max-width:760px){.fx{grid-template-columns:minmax(0,1fr)}.fx-c{padding:22px 20px 24px}.fx-l li{font-size:16px}}
+
+/* screens strip under a mini canvas */
+.shots{margin-top:14px}
+.shots-l{display:block;margin-bottom:10px;font:500 11.5px/1 var(--sans,"Golos Text",system-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--cb-mute,#6E706B)}
+.shots-g{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.shots-g li{flex:none;scroll-snap-align:start}
+.shots .shot{all:unset;box-sizing:border-box;cursor:zoom-in;display:flex;flex-direction:column;gap:8px;width:168px;padding:8px;background:#fff;border:1px solid var(--cb-hair,#E6E6E2);border-radius:8px;transition:border-color .2s,box-shadow .2s}
+.shots .shot:hover{border-color:#C9C9C4;box-shadow:0 10px 22px -16px rgba(20,20,20,.4)}
+.shots .shot:focus-visible{outline:2px solid var(--cb-gt,#137A26);outline-offset:3px}
+.shots .shot-th{display:grid;place-items:center;height:112px;border-radius:6px;background:#F4F4F1;overflow:hidden}
+.shots .shot-th img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.shots .shot-t{font:400 12.5px/1.35 var(--sans,"Golos Text",system-ui,sans-serif);color:#3a3a3a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal;word-break:normal;hyphens:none}
+@media (max-width:560px){.shots .shot{width:140px}.shots .shot-th{height:96px}}
+
+/* inline screens (replace the canvas boards): decision text on the left, its screens on the right */
+.dec-text.dec-mini.dec-flow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;max-width:none;align-items:start}
+.dec-flow>div:first-child{position:sticky;top:96px;max-width:none}
+.scrs{display:flex;flex-direction:column;gap:36px}
+.scr{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.scr-img{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--cb-hair,#E6E6E2);box-shadow:0 24px 48px -36px rgba(20,20,20,.45);transition:box-shadow .25s,border-color .25s}
+.scr-img:hover{border-color:#C9C9C4;box-shadow:0 28px 56px -32px rgba(20,20,20,.5)}
+.scr-img:focus-visible{outline:2px solid var(--cb-gt,#137A26);outline-offset:4px}
+.scr-img>img{display:block;width:100%;height:auto}
+.scr.ph{grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start}
+.scr.ph .scr-img{border:0;background:none;box-shadow:none;overflow:visible;max-width:180px}
+.scr-l{display:block;margin-bottom:6px;font:600 14.5px/1.35 var(--sans,"Golos Text",system-ui,sans-serif);color:var(--cb-ink,#151515)}
+.scr-n{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.scr-n li{font:400 14.5px/1.55 var(--sans,"Golos Text",system-ui,sans-serif);color:#3a3a3a;overflow-wrap:normal;word-break:normal;hyphens:none}
+.scr-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:18px}
+.scr-row>.scr.ph{grid-template-columns:minmax(0,1fr);gap:12px}
+.scr-row>.scr.ph .scr-img{max-width:160px}
+@media (max-width:900px){
+  .dec-text.dec-mini.dec-flow{grid-template-columns:minmax(0,1fr);gap:28px}
+  .dec-flow>div:first-child{position:static}
+  .scr.ph{grid-template-columns:150px minmax(0,1fr)}
+  .scr.ph .scr-img{max-width:150px}
+  .scr-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+/* raw phone screenshots get a thin device edge */
+.scr.ph.raw .scr-img{border:5px solid #151515;border-radius:22px;background:#151515;overflow:hidden}
+.scr.ph.raw .scr-img>img{border-radius:17px}
+/* composite images that already contain device frames: no card around them */
+.scr.bare .scr-img{border:0;background:none;box-shadow:none;border-radius:0}
+.scr.bare .scr-img:hover{box-shadow:none}
+
+/* screens sit on a plate, the way the canvas boards did */
+.dec-flow .scrs{padding:28px;border-radius:8px;background:#F4F4F1;background-image:radial-gradient(rgba(20,20,20,.12) 1px,transparent 1.2px);background-size:16px 16px;border:1px solid var(--cb-hair,#E6E6E2)}
+.dec-flow .scr-img{background:#fff}
+.dec-flow .scr.bare .scr-img,.dec-flow .scr.ph .scr-img{background:none}
+.dec-flow .scr.ph.raw .scr-img{background:#151515}
+@media (max-width:900px){.dec-flow .scrs{padding:18px}}
+
+/* typography floor: section chips readable, figure captions at a comfortable measure */
+section .chip,header .chip{font-size:12px}
+figcaption.cap{max-width:70ch}
+
+/* media panel (after Prosvirkin / Dannaway): screens centred on a calm grey panel, quiet captions */
+.dec-flow .scrs{padding:36px 32px;gap:36px;background:#EFEFEB;background-image:none;border:0;align-items:center}
+.dec-flow .scr{justify-items:center;text-align:center;width:100%}
+.dec-flow .scr:not(.ph) .scr-img{width:100%;box-shadow:0 18px 40px -24px rgba(20,20,20,.35);border:1px solid rgba(20,20,20,.06)}
+.dec-flow .scr.ph{grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+.dec-flow .scr.ph .scr-img{max-width:190px}
+.dec-flow .scr-row{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;width:100%}
+.dec-flow .scr-row>.scr.ph{width:150px}
+.dec-flow .scr-row>.scr.ph .scr-img{max-width:150px}
+.dec-flow .scr-c{max-width:440px}
+.dec-flow .scr-l{display:inline;margin:0;font:500 13.5px/1.5 var(--sans,"Golos Text",system-ui,sans-serif);color:#45473F}
+.dec-flow .scr-n{display:inline}
+.dec-flow .scr-n li{display:inline;font:400 13.5px/1.5 var(--sans,"Golos Text",system-ui,sans-serif);color:#6E706B}
+.dec-flow .scr-n li::before{content:" · "}
+@media (max-width:900px){.dec-flow .scrs{padding:24px 16px}.dec-flow .scr-row>.scr.ph{width:132px}.dec-flow .scr-row>.scr.ph .scr-img{max-width:132px}}
+.dec-flow .scr.ph .scr-img{width:100%}

@@ -1394,16 +1394,16 @@ body.dlg-open{overflow:hidden}
     $$('.plate,.dec,.arts,.next,#tree').forEach(go);
   }
 
-  /* 55% counts up when the stat enters */
-  var cnt = $('.stat b');
-  if (cnt && MO && 'IntersectionObserver' in window) {
+  /* a percentage stat counts up to its own value when it enters; anything else stays as written */
+  var cnt = $('.stat b'), cm = cnt && /^(\d+)%$/.exec(cnt.textContent.trim()), cv = cm ? +cm[1] : 0;
+  if (cm && MO && 'IntersectionObserver' in window) {
     cnt.textContent = '0%';
     var co = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; co.disconnect();
       var t0 = performance.now(), d = 1100;
       (function tick(n) {
         var p = Math.min(1, (n - t0) / d), e = 1 - Math.pow(1 - p, 3);
-        cnt.textContent = Math.round(55 * e) + '%';
+        cnt.textContent = Math.round(cv * e) + '%';
         if (p < 1) requestAnimationFrame(tick);
       })(t0);
     }, { threshold: .8 });
