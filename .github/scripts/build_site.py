@@ -10,7 +10,9 @@ import urllib.parse
 
 OUT = '_site'
 SKIP_PAGES = {'tracker_tables.html'}
-ROOT_FILES = ['CNAME', '.nojekyll', 'favicon.png', 'cv.pdf', 'cv-en.pdf', 'robots.txt', 'sitemap.xml', '404.html']
+# folders published as they are: v2 case pages with their media, cover videos, the archived v1 site
+DIRS = ['cases', 'cov', 'archive', 'assets/cats']
+ROOT_FILES = ['chrome.css', 'chrome.js', 'case-chrome.js', 'case-fit.css', 'CNAME', '.nojekyll', 'favicon.png', 'cv.pdf', 'cv-en.pdf', 'robots.txt', 'sitemap.xml', '404.html']
 
 
 def main():
@@ -27,8 +29,14 @@ def main():
             if n.endswith(('.js', '.css')):
                 code.append(os.path.join(root, n))
 
+    for d in DIRS:
+        for root, _, names in os.walk(d):
+            for n in names:
+                if n.endswith(('.html', '.js', '.css')):
+                    code.append(os.path.join(root, n))
+    root_code = [f for f in ROOT_FILES if f.endswith(('.js', '.css')) and os.path.exists(f)]
     corpus = ''
-    for f in pages + code:
+    for f in pages + code + root_code:
         with open(f, encoding='utf-8') as fh:
             corpus += fh.read()
 
@@ -55,6 +63,10 @@ def main():
 
     for f in pages + [r for r in ROOT_FILES if os.path.exists(r)]:
         shutil.copy2(f, os.path.join(OUT, f))
+
+    for d in DIRS:
+        if os.path.isdir(d):
+            shutil.copytree(d, os.path.join(OUT, d), ignore=shutil.ignore_patterns('.DS_Store'), dirs_exist_ok=True)
 
     print('pages', len(pages), 'assets', copied)
 

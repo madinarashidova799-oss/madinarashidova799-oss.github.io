@@ -1,0 +1,8 @@
+/* case pages inside the site: same column as the site header (1200px, 24px sides), white canvas.
+   Loaded by case-chrome.js (case opened on its own) and injected by reader.html (case inside the feed). */
+html,body{background:#fff!important}
+header.top{display:none!important}
+.page{max-width:1200px!important;padding-left:24px!important;padding-right:24px!important;background:#fff}
+.wrap{max-width:1152px!important;margin-left:0!important;margin-right:0!important}
+.wrap p,.wrap h1,.wrap h2,.wrap h3,.wrap ul,.wrap ol,.wrap blockquote{max-width:760px}
+@media (max-width:860px){.page{padding-left:20px!important;padding-right:20px!important}}

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Семейный трекер 360 · Мадина Рашидова</title>
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--out:#EDEDEE;--page:#fff;--card:#F7F7F8;--ink:#141416;--ink2:#56565C;--mute:#6B6B72;--line:#E7E7EA;--acc:#5A55F2;--acc-soft:#EFEEFE;--warm:#E58A3A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--out)}
+body{color:var(--ink);font:400 16px/1.6 Geist,"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#DCE6FB}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--acc);outline-offset:3px;border-radius:8px}
+img,video{display:block;width:100%}
+.mono{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.n{font-variant-numeric:tabular-nums}
+
+.ruler{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:5px}
+.ruler i{display:block;width:16px;height:1px;background:#CDCDD2;transition:background .2s,width .2s}
+.ruler i:nth-child(6n+1){width:28px;background:#A3A3A9}
+.ruler i.on{background:var(--acc);width:28px}
+
+.page{position:relative;z-index:2;max-width:1120px;margin:0 auto;background:var(--page);min-height:100vh;padding:56px 120px 96px}
+.wrap{max-width:860px;margin:0 auto}
+
+.top{display:flex;align-items:center;gap:14px;margin-bottom:88px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.crumb{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.crumb a{color:var(--mute)}
+.crumb a:hover{color:var(--ink)}
+
+.intro h1{margin:0 0 14px;font:400 22px/1.3 Geist;letter-spacing:-.01em}
+.intro p{margin:0;max-width:660px}
+
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;position:relative}
+.film{margin-top:40px;aspect-ratio:16/9}
+.film video{width:100%;height:100%;object-fit:cover}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:24px 0 0}
+.facts b{display:block;font-weight:400;margin-top:4px}
+
+section{margin-top:104px}
+h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
+.kick{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.kick .num{font:300 34px/1 Geist;color:#A4A4AA;letter-spacing:-.02em}
+.kick h2{margin:0}
+.lead{margin:0 0 28px;max-width:680px;color:var(--ink)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+
+/* buttons */
+.more{display:flex;justify-content:center;gap:8px;margin-top:64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:500;transition:transform .2s cubic-bezier(.2,.7,.2,1),background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.soft{background:#EFEFF1;color:var(--ink)}
+.btn.soft:hover{background:#E6E6E9}
+.btn.plus{gap:10px;padding:0 20px 0 24px}
+.btn.plus svg{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.open .btn.plus svg{transform:rotate(45deg)}
+.deep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.open .deep{grid-template-rows:1fr}
+.deep>div{overflow:hidden}
+
+.pl{height:24px;padding:0 9px;border-radius:7px;font-size:12px;display:inline-flex;align-items:center;white-space:nowrap;background:#F0F0F2;color:var(--ink2)}
+.pl.m{background:var(--acc-soft);color:#1A4FBF}
+
+/* metric tree, IA style */
+.treebox{padding:40px 32px;background:#FAFAFB}
+.ia{position:relative;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.ia svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ia-groups{display:grid;gap:36px}
+.grp{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:center}
+.kids{display:grid;gap:10px;justify-items:start}
+.grp>.pill,.ia-root .pill{justify-self:start}
+.pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #E6E6E9;font-size:13px;white-space:nowrap}
+.pill.root{background:var(--ink);color:#fff;box-shadow:none;height:40px;padding:0 18px;font-size:14px}
+.pill.l2{background:#E8E8EB;box-shadow:none}
+.pill.l2.main{background:var(--acc);color:#fff}
+.rgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:stretch}
+.deps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px;margin:0 0 40px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.deps img{width:100%;display:block;border-radius:22px}
+@media (max-width:700px){.deps{grid-template-columns:repeat(2,1fr);padding:14px;gap:10px}}
+.bento.sumb{grid-template-columns:1fr 1fr;margin-top:24px}
+.sumb .bc{padding:20px 20px 22px}
+.sumb .mono{display:block;margin:0 0 8px}
+.bento.sumb .bc p{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px;margin-top:20px;border-radius:20px;background:#F3F3F5}
+.bc{background:#fff;border-radius:14px;padding:12px 12px 20px;box-shadow:0 1px 2px rgba(20,22,26,.04)}
+.bc h3{margin:18px 8px 6px;font:500 15px/1.3 Geist;color:var(--ink)}
+.bc p{margin:0 8px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.mini{background:#fff;border-radius:12px;box-shadow:0 8px 24px -10px rgba(20,22,26,.22),0 0 0 1px #EEEFF2;padding:12px;font-size:12px}
+.mflow{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 16px}
+.mp{height:24px;padding:0 10px;border-radius:7px;background:#F1F3F6;display:flex;align-items:center;font-size:11px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.mp.on{background:var(--acc);color:#fff}
+.rgrid.rg2{grid-template-columns:1fr 1fr}
+.st3{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.st3 span{height:40px;padding:0 16px;border-radius:12px;background:#F1F1F2;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.st3 b{font:500 20px/1 Geist;letter-spacing:-.02em;color:var(--ink)}
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ic{grid-column:span 2;border:1px solid #E7E7EA;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ic.w3{grid-column:span 3}
+.ic .who{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ic p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink);text-wrap:pretty}
+.ic p.c{margin-top:6px;padding:5px 10px;border-radius:8px;background:#F3F3F5;font-size:13px;line-height:1.4;color:var(--ink2)}
+.sol2{margin-top:40px}
+.sdesc{margin:12px 0 0;max-width:680px;font-size:15px;line-height:1.55;color:var(--ink)}
+.smed{margin-top:14px}
+.smed .deps{margin:0}
+.sol2 h3{margin:0 0 8px;font:500 17px/1.3 Geist;letter-spacing:-.01em;color:var(--ink)}
+.flow{position:relative;display:flex;align-items:stretch;gap:28px;padding:0}
+.nd{position:relative;z-index:1;flex:1;min-width:0;background:#F3F3F5;border-radius:12px;padding:10px 14px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+.nd .l{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);line-height:1.3}
+.nd .x{display:block;font-size:13.5px;line-height:1.35;color:var(--ink);text-wrap:pretty}
+.wire{position:absolute;z-index:0;top:50%;height:0;border-top:1.4px solid #6B6B72;transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.wire:before,.wire:after{content:"";position:absolute;top:-5px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.4px #6B6B72}
+.wire:before{left:-4px}.wire:after{right:-4px}
+.flow.in .nd{opacity:1;transform:none}
+.flow.in .wire{transform:none}
+.flow.in .n2{transition-delay:.75s}.flow.in .n3{transition-delay:1.5s}
+.flow.in .w1{transition-delay:.35s}.flow.in .w2{transition-delay:1.1s}
+@media (prefers-reduced-motion:reduce){.nd,.wire{transition:none;opacity:1;transform:none}}
+
+.hyp{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;padding:28px}
+.hyp p{margin:0;font-size:15px;line-height:1.6}
+.hyp .mini{justify-self:center}
+.ma{font-size:10px;color:#B5B8BE;line-height:1}
+.src{margin:0;padding:0 28px 22px;color:var(--mute);font-size:13px}
+.opening{margin:64px 0 72px;max-width:680px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fx .card{padding:22px}
+.fx h3{margin:0 0 10px;font:500 15px/1.3 Geist}
+.fx ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink2);font-size:14px;line-height:1.55}
+.fx li{display:grid;grid-template-columns:8px 1fr;gap:10px}
+.fx li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink2);margin-top:8.5px}
+
+.nimg{display:block;padding:24px 24px 0}
+.nimg img{border-radius:10px 10px 0 0;box-shadow:0 0 0 1px var(--line)}
+.nextcase{margin:0}
+.page.nextpage{margin-top:56px;min-height:auto;padding-top:64px;padding-bottom:72px}
+.next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:112px;padding:22px 24px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:background .25s}
+.next:hover{background:#F1F1F3}
+.next b{display:block;font:400 22px/1.2 Geist;letter-spacing:-.01em;margin-top:2px}
+.next .ic{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.next:hover .ic{transform:translateX(4px)}
+
+/* 360: видео-телефоны в сетке .deps */
+.deps video{width:100%;display:block;border-radius:22px;aspect-ratio:828/1736;object-fit:cover}
+.deps.c3,.deps.c2{grid-template-columns:repeat(3,1fr)}
+/* дерево 360: длинные подписи переносятся */
+.ia{gap:32px}
+.grp{gap:48px}
+.pill.l2{white-space:normal;height:auto;min-height:34px;padding:7px 14px;max-width:270px;border-radius:18px}
+.kids .pill{white-space:normal;height:auto;min-height:34px;padding:7px 14px;border-radius:18px}
+
+@media (max-width:980px){.page{padding:40px 24px 80px}.ruler{display:none}}
+@media (max-width:760px){
+  .grid2,.two,.fx,.rgrid,.rgrid.rg2,.bento,.hyp,.bento.sumb{grid-template-columns:1fr}
+  .ig{grid-template-columns:1fr}.ic,.ic.w3{grid-column:auto}.flow{flex-direction:column;gap:12px}.wire{display:none}
+  .facts{grid-template-columns:1fr;gap:12px}
+  .top{margin-bottom:56px}
+  .ia,.grp{grid-template-columns:1fr;gap:12px}
+  .ia svg.lines{display:none}
+  .ia-groups{gap:20px}
+  .kids{padding-left:16px;border-left:1px solid #DDDDE1}
+  .treebox{padding:24px 18px}
+  .pill,.pill.l2{white-space:normal;height:auto;min-height:34px;padding:7px 14px;max-width:none}
+  section{margin-top:80px}
+  .deps.c3,.deps.c2{grid-template-columns:1fr 1fr;padding:12px;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.deep{transition:none}}
+.deps{background:#fff}::selection{background:#E2E0FD}.pill.l2.main{background:var(--acc)}.mp.on{background:var(--acc)}.deps.c2{grid-template-columns:repeat(2,minmax(0,236px));justify-content:center}@media (max-width:760px){.deps.c3,.deps.c2{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.deps.c3::-webkit-scrollbar,.deps.c2::-webkit-scrollbar{display:none}.deps.c3>*,.deps.c2>*{flex:0 0 62%;scroll-snap-align:start}}.bento.dep3{margin-top:16px}.bv.frag{background:#F1F2F4;padding:14px;height:260px;border-radius:10px;display:flex;align-items:center;justify-content:center}.bento.dep3 .bc{padding:12px}.bv.frag img{width:100%;height:100%;object-fit:contain}.bento .bc .bv.frag{margin:0}@media (max-width:760px){.bento.dep3{grid-template-columns:1fr}.bv.frag{height:220px}}.bento.fr2{grid-template-columns:1fr 1fr}.bento.fr2 .bv.frag{height:250px;padding:22px}@media (max-width:760px){.bento.fr2{grid-template-columns:1fr}}.mos{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:186px;gap:12px;padding:12px;border-radius:20px;background:#F3F3F5;margin:0 0 40px}.mos>div{background:#fff;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:10px;box-shadow:0 1px 2px rgba(20,22,26,.04)}.mos img{width:100%;height:100%;object-fit:contain}.mos .vid{padding:0;background:#EDEBE6}.mos video{width:100%;height:100%;object-fit:cover;object-position:50% 50%}@media (max-width:760px){.mos{grid-template-columns:1fr;grid-auto-rows:auto}.mos>div{grid-column:auto!important;grid-row:auto!important;height:auto}.mos img{height:auto}.mos .vid{height:420px}}</style>
+</head>
+<body>
+
+<main class="page">
+  <div class="wrap">
+    <header class="top"><nav class="crumb"><a href="../../index.html#cases">Кейсы</a><span class="mono" style="font-size:12px">/</span><span>Семейный трекер 360</span></nav></header>
+
+    <div class="intro">
+      <h1>Семейный трекер 360</h1>
+      <p>Спроектировала MVP семейного трекера для iOS: близкие на карте, безопасные зоны и личные границы.</p>
+    </div>
+
+    <div class="card film" style="background:#EFEEEA"><video src="360-motion.mp4?v=1130a" poster="poster-360-motion.jpg?v=1130a" autoplay muted loop playsinline aria-label="Семейный трекер 360"></video></div>
+    <div class="facts">
+      <div><span class="mono">Роль</span><b>Продуктовый дизайнер</b></div>
+      <div><span class="mono">Для кого</span><b>Семьи с детьми</b></div>
+      <div><span class="mono">Статус</span><b>Спроектирован MVP для iOS</b></div>
+    </div>
+  </div>
+
+  <section><div class="wrap">
+    <h2>Основные сценарии</h2>
+    <div class="deps c3">
+      <video src="anim-main.mp4?v=1130a" poster="poster-anim-main.jpg?v=1130a" autoplay muted loop playsinline aria-label="Карта с близкими"></video>
+      <video src="anim-zone.mp4?v=1130a" poster="poster-anim-zone.jpg?v=1130a" autoplay muted loop playsinline aria-label="Безопасная зона"></video>
+      <video src="anim-zones.mp4?v=1130a" poster="poster-anim-zones.jpg?v=1130a" autoplay muted loop playsinline aria-label="Невидимые зоны"></video>
+    </div>
+  </div></section>
+
+  <div class="wrap" id="deepwrap">
+    <div class="more"><button class="btn plus" id="breakdown" aria-expanded="false" onclick="toggleDeep()"><span class="lbl">Разбор кейса</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+
+    <div class="deep"><div>
+      <section>
+        <p class="opening">Заказчик делал семейный трекер 360 для iOS: близких можно видеть на карте и быстро с ними связаться.</p>
+        <p class="opening" style="margin-top:-56px">Моя роль: продуктовый дизайнер. Провела исследование и спроектировала основные сценарии в команде с продакт‑оунером, продакт‑менеджером и разработчиком.</p>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Проблема</h2></div>
+        <p class="lead" style="margin:0">Семья хочет знать, где близкие, но без ощущения слежки. На рынке либо простая карта, либо тяжёлый родительский контроль по подписке. Заказчику нужно было приложение интереснее простой карты, чтобы выделиться среди конкурентов и быстрее выйти на рынок.</p>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Исследование</h2></div>
+        <p class="lead">Сравнила четыре трекера и провела опрос: что умеют конкуренты и что на самом деле нужно семье.</p>
+        <div class="st3"><span><b>4</b>трекера</span><span>Опрос семей</span></div>
+        <div class="ig">
+          <div class="ic"><span class="who">Конкуренты</span><p>Геолокация, история, геозоны и&nbsp;SOS есть у&nbsp;всех четырёх</p><p class="c">Базой не выделиться</p></div>
+          <div class="ic"><span class="who">Конкуренты</span><p>Контроль продают по подписке, и приложение тяжелеет</p><p class="c">Простой карте не хватает поводов вернуться</p></div>
+          <div class="ic"><span class="who">Опрос</span><p>Знать, где близкие, без лишних звонков</p><p class="c">Звонок вместо карты: тревога и потерянное время</p></div>
+          <div class="ic w3"><span class="who">Опрос</span><p>Сразу узнавать о важном: выход из зоны и SOS</p><p class="c">Важное событие легко пропустить</p></div>
+          <div class="ic w3"><span class="who">Опрос</span><p>Взрослым нужны личные границы</p><p class="c">В сравнении этого не было</p></div>
+        </div>
+        <p class="lead" style="margin:24px 0 0">Вывод: базовые функции у всех одинаковые, а различается контроль. Значит, отличаться нужно не набором функций, а тем, как быстро семья видит пользу. Фокус: события вместо слежки и приватность взрослых.</p>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Гипотеза</h2></div>
+        <div class="card hyp">
+          <p>Если сразу после регистрации предложить добавить близкого, человек увидит его на карте в первый же день, и больше регистраций станут активными семьями. Поэтому онбординг ведёт к приглашению, а не к настройкам.</p>
+          <div class="mini mflow"><span class="mp">Регистрация</span><span class="ma">↓</span><span class="mp">Приглашение близкого</span><span class="ma">↓</span><span class="mp on">Близкий на карте</span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Дерево метрик</h2></div>
+        <p class="lead">Трекер работает, только когда в круге хотя бы двое, иначе карта пустая. Поэтому главная метрика, доля семей с близким в первый день, проверяет гипотезу напрямую, а удержание идёт следом.</p>
+        <div class="card treebox"><div class="ia" id="tree">
+          <svg class="lines" id="lines" aria-hidden="true"></svg>
+          <div class="ia-root"><span class="pill root" id="t-root">Приход и удержание семей</span></div>
+          <div class="ia-groups">
+            <div class="grp"><span class="pill l2 main" id="t-nsm">Доля семей с близким в круге в первый день</span>
+              <div class="kids"><span class="pill" id="t-a0">Время от регистрации до первого близкого</span><span class="pill" id="t-a1">Создали круг после установки</span><span class="pill" id="t-a2">Добавили участника</span><span class="pill" id="t-a3">Настроили геозону</span></div></div>
+            <div class="grp"><span class="pill l2" id="t-g">Удержание D7 и D30</span>
+              <div class="kids"><span class="pill" id="t-c1">Активные с геозонами и уведомлениями</span><span class="pill" id="t-c2">Связались в чате после уведомления</span></div></div>
+          </div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Решения</h2></div>
+        <p class="lead">В MVP вошло то, что помогает новой семье быстро увидеть пользу и возвращаться в приложение.</p>
+        <p class="lead" style="margin:8px 0 16px"><b style="font-weight:500">Карта и семейный круг.</b> База у всех четырёх конкурентов одинаковая, а контроль добавляют слоями. Поэтому всё построено вокруг семейного круга: новый пользователь сразу видит близких, а функции контроля лежат в отдельных разделах. Так первый опыт не перегружен, и человек быстрее доходит до приглашения близкого.</p><div class="smed"><div class="deps c3"><img src="s-main.webp?v=1201a" alt="Карта с близкими" loading="lazy"><img src="s-places.webp?v=1201a" alt="Места" loading="lazy"><img src="s-people.webp?v=1201a" alt="Люди" loading="lazy"></div></div>
+        <p class="lead" style="margin:48px 0 16px"><b style="font-weight:500">Зоны и уведомления.</b> Геозоны есть у всех, а в опросе семьи просили сразу узнавать о выходе из зоны и SOS. Зону можно задать радиусом вокруг места, например 150&nbsp;м у школы, или границей места, как у парка, и выбрать, сообщать о входе и выходе или только о выходе. Главным сделали уведомление: из него можно написать ребёнку или увидеть ребёнка на карте. Это повод открыть приложение без звонка, а значит, и вернуться в него.</p><div class="smed"><div class="deps c3"><img src="s-zones.webp?v=1201a" alt="Зоны Марка" loading="lazy"><img src="s-exit.webp?v=1201a" alt="Уведомление о выходе из зоны" loading="lazy"><img src="s-safety.webp?v=1201a" alt="Безопасность Марка" loading="lazy"></div></div>
+        <p class="lead" style="margin:48px 0 16px"><b style="font-weight:500">Семейный чат.</b> Чат есть у двух конкурентов из четырёх: Kid Security и iSharing. Он нужен, чтобы разобраться в ситуации, не переходя в мессенджер: ребёнку можно написать и попросить отметиться. Разговор остаётся в приложении, и семья реже уходит в другие сервисы.</p><div class="smed"><div class="deps c2"><img src="s-chats.webp?v=1201a" alt="Чаты" loading="lazy"><img src="s-chat.webp?v=1201a" alt="Чат с запросом местоположения" loading="lazy"></div></div>
+        <p class="lead" style="margin:48px 0 16px"><b style="font-weight:500">Невидимая шляпа.</b> В опросе взрослым были важны личные границы, а в сравнении этого не было. Скрыть себя можно на время или в зонах, нарисованных на карте, и семья видит «Местоположение скрыто» и время, когда человек снова появится. В профиле ребёнка родитель решает, разрешать ли ему шляпу. Без личных границ взрослые не захотят быть в круге, а значит, круг не вырастет.</p><div class="smed"><div class="deps c3"><img src="s-hide.webp?v=1201a" alt="Скрыть местоположение" loading="lazy"><img src="s-draw.webp?v=1201a" alt="Зоны невидимости" loading="lazy"><img src="s-mark.webp?v=1201a" alt="Профиль Марка" loading="lazy"></div></div>
+        <p class="lead" style="margin:48px 0 16px"><b style="font-weight:500">Маршруты и поездки.</b> История поездок есть у всех, но часть конкурентов продаёт её по подписке. В MVP можно строить маршрут по улицам и смотреть поездки за 30 дней. Это ещё один повод возвращаться и основа для будущих платных функций.</p><div class="smed"><div class="deps c2"><img src="s-route.webp?v=1201a" alt="Маршрут" loading="lazy"><img src="s-trip.webp?v=1201a" alt="Поездка" loading="lazy"></div></div>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Ожидаемый эффект</h2></div>
+        <div class="fx">
+          <div class="card"><h3>Для семьи</h3><ul><li>Меньше тревожных звонков: близкие сразу видны на карте.</li><li>О важном, например о выходе из зоны или SOS, семья узнаёт сразу.</li><li>Взрослые могут скрыть местоположение, и никто не чувствует слежки.</li></ul></div>
+          <div class="card b"><h3>Для бизнеса</h3><ul><li>Выше конверсия регистрации в активную семью.</li><li>Ниже стоимость привлечения: близкие приходят по приглашению.</li><li>Выше удержание D7 и D30: уведомления о зонах и чат дают семье повод возвращаться.</li></ul></div>
+        </div>
+        <div class="bento sumb">
+          <div class="bc"><span class="mono">Итог</span><p>MVP для iOS спроектирован: в основе приглашение близкого, уведомления о местах и приватность взрослых.</p></div>
+          <div class="bc"><span class="mono">Дальше</span><p>Спроектировать состояния трекера до разработки: нет связи, данные устарели, геолокация выключена.</p></div>
+        </div>
+<!-- Map data © OpenStreetMap contributors, ODbL -->
+      </section>
+    </div></div>
+
+  </div>
+</main>
+<main class="page nextpage" aria-label="Следующий кейс">
+  <div class="wrap">
+    <section class="nextcase">
+      <span class="mono">Следующий кейс</span>
+      <h2 style="margin-top:10px">Разделение счёта</h2>
+      <p class="lead">Личный концепт для банковского приложения: рассчитаться за общий ужин, не выходя из него.</p>
+      <div class="card nimg"><img src="../case-sber/poster-sber-motion.jpg?v=1201s" alt="Разделение счёта" loading="lazy"></div>
+      <div class="more" style="justify-content:flex-start;margin-top:20px"><a class="btn" href="../../reader.html#sber">Следующий кейс: Разделение счёта</a><a class="btn soft" href="../../index.html#cases">Все кейсы</a></div>
+    </section>
+  </div>
+</main>
+
+<script src="../../case-chrome.js"></script>
+<script>
+// metric tree curves (IA style)
+function drawTree(){const tree=document.getElementById('tree'),svg=document.getElementById('lines');if(!tree||getComputedStyle(svg).display==='none')return;const R=tree.getBoundingClientRect();if(!R.width)return;
+ const pt=(id,side)=>{const b=document.getElementById(id).getBoundingClientRect();return [side==='r'?b.right-R.left:b.left-R.left,b.top-R.top+b.height/2]};
+ const link=(a,b)=>{const [x1,y1]=pt(a,'r'),[x2,y2]=pt(b,'l');const mx=x1+(x2-x1)*.55;return `<path d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="#BDBDC2" stroke-width="1"/><circle cx="${x2-2}" cy="${y2}" r="2" fill="#BDBDC2"/>`};
+ const dot=id=>{const [x,y]=pt(id,'r');return `<circle cx="${x+2}" cy="${y}" r="2.2" fill="#77777D"/>`};
+ svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
+ const G={'t-nsm':['t-a0','t-a1','t-a2','t-a3'],'t-g':['t-c1','t-c2']};
+ let h=dot('t-root');Object.keys(G).forEach(p=>{h+=link('t-root',p)+dot(p);G[p].forEach(c=>h+=link(p,c))});svg.innerHTML=h;}
+addEventListener('resize',drawTree);
+function setDeep(o){const w=document.getElementById('deepwrap');w.classList.toggle('open',o);document.getElementById('breakdown').setAttribute('aria-expanded',o);document.querySelector('#breakdown .lbl').textContent=o?'Скрыть разбор':'Разбор кейса';setTimeout(drawTree,650);requestAnimationFrame(drawTree)}
+function toggleDeep(){setDeep(!document.getElementById('deepwrap').classList.contains('open'))}
+if(location.search.includes('open'))setDeep(true);
+document.fonts&&document.fonts.ready.then(drawTree);
+</script>
+<script>
+(()=>{const fl=document.querySelectorAll('.flow');
+const wires=()=>fl.forEach(f=>{const n=f.querySelectorAll('.nd'),w=f.querySelectorAll('.wire'),fr=f.getBoundingClientRect();[0,1].forEach(i=>{const a=n[i].getBoundingClientRect(),b=n[i+1].getBoundingClientRect();w[i].style.left=(a.right-fr.left)+'px';w[i].style.width=Math.max(0,b.left-a.right)+'px'})});
+wires();addEventListener('resize',wires);document.getElementById('breakdown')&&document.getElementById('breakdown').addEventListener('click',()=>setTimeout(wires,600));setTimeout(wires,800);
+if(!('IntersectionObserver' in window)){fl.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){wires();e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});fl.forEach(e=>io.observe(e))})();
+</script>
+</body>
+</html>

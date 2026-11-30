@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет партнёра Alif · Мадина Рашидова</title>
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--out:#EDEDEE;--page:#fff;--card:#F7F7F8;--ink:#141416;--ink2:#56565C;--mute:#6B6B72;--line:#E7E7EA;--acc:#1F5FE0;--acc-soft:#EAF0FD;--warm:#E58A3A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--out)}
+body{color:var(--ink);font:400 16px/1.6 Geist,"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#DCE6FB}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--acc);outline-offset:3px;border-radius:8px}
+img,video{display:block;width:100%}
+.mono{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.n{font-variant-numeric:tabular-nums}
+
+.ruler{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:5px}
+.ruler i{display:block;width:16px;height:1px;background:#CDCDD2;transition:background .2s,width .2s}
+.ruler i:nth-child(6n+1){width:28px;background:#A3A3A9}
+.ruler i.on{background:var(--acc);width:28px}
+
+.page{position:relative;z-index:2;max-width:1120px;margin:0 auto;background:var(--page);min-height:100vh;padding:56px 120px 96px}
+.wrap{max-width:860px;margin:0 auto}
+
+.top{display:flex;align-items:center;gap:14px;margin-bottom:88px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.crumb{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.crumb a{color:var(--mute)}
+.crumb a:hover{color:var(--ink)}
+
+.intro h1{margin:0 0 14px;font:400 22px/1.3 Geist;letter-spacing:-.01em}
+.intro p{margin:0;max-width:660px}
+
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;position:relative}
+.film{margin-top:40px;aspect-ratio:16/9}
+.film video{width:100%;height:100%;object-fit:cover}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:24px 0 0}
+.facts b{display:block;font-weight:400;margin-top:4px}
+
+section{margin-top:104px}
+h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
+.kick{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.kick .num{font:300 34px/1 Geist;color:#A4A4AA;letter-spacing:-.02em}
+.kick h2{margin:0}
+.lead{margin:0 0 28px;max-width:680px;color:var(--ink)}
+
+/* compare */
+.cmp{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;--x:50%}
+.cmp .wfw{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .wfw img{height:100%;object-fit:cover;object-position:left top}
+.cmp .h{position:absolute;top:0;bottom:0;left:var(--x);width:0}
+.cmp .h:before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;background:var(--acc)}
+.cmp .k{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 16px -6px rgba(0,0,0,.25);display:grid;place-items:center;color:var(--acc)}
+.cmp .tl,.cmp .tr{position:absolute;top:12px;height:22px;padding:0 8px;border-radius:6px;background:rgba(255,255,255,.92);display:flex;align-items:center;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.cmp .tl{left:12px}.cmp .tr{right:12px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp:focus-within .k{box-shadow:0 0 0 2px var(--acc),0 6px 16px -6px rgba(0,0,0,.25)}
+.web{padding:28px 28px 0}
+.web .cmp{border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.phone{padding:28px 48px 0;height:520px;overflow:hidden}
+.phone .cmp{border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+
+/* buttons */
+.more{display:flex;justify-content:center;gap:8px;margin-top:64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:500;transition:transform .2s cubic-bezier(.2,.7,.2,1),background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.soft{background:#EFEFF1;color:var(--ink)}
+.btn.soft:hover{background:#E6E6E9}
+.btn.plus{gap:10px;padding:0 20px 0 24px}
+.btn.plus svg{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.open .btn.plus svg{transform:rotate(45deg)}
+.deep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.open .deep{grid-template-rows:1fr}
+.deep>div{overflow:hidden}
+
+/* artifact: steps as dots */
+.dots{padding:28px 28px 24px;display:grid;gap:18px}
+.dline{display:grid;grid-template-columns:120px 1fr 160px;gap:16px;align-items:center}
+.dline b{font-weight:400}
+.dline .dd{display:flex;flex-wrap:wrap;gap:6px}
+.dline .dd i{width:14px;height:14px;border-radius:50%;background:#D6D6DB}
+.dline .dd i.v{background:var(--warm)}
+.dline .dd i.e{background:var(--acc)}
+.dline .cnt{text-align:right;color:var(--ink2)}
+.dline.eaj{padding-top:16px;border-top:1px solid var(--line)}
+.dline.eaj b{color:var(--acc)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:0 28px 22px}
+.legend span{display:inline-flex;align-items:center;gap:7px;color:var(--ink2);font-size:13px}
+.legend i{width:10px;height:10px;border-radius:50%}
+
+/* artifact: gradient bars (research ref) */
+.gbars{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:32px 28px 30px}
+.gb .sc{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-bottom:8px}
+.gb .bar{position:relative;display:flex;gap:4px;height:30px}
+.gb .bar i{border-radius:999px}
+.gb .bar .f{background:linear-gradient(90deg,#9DB9F4,#1F5FE0)}
+.gb .bar .r{background:#E4E5E9;flex:1}
+.gb .bar:after{content:"";position:absolute;top:-9px;left:var(--m);border:5px solid transparent;border-top:6px solid #7A7A80;transform:translateX(-5px)}
+.gb .big{font:300 56px/1 Geist;letter-spacing:-.04em;margin:22px 0 8px}
+.gb .big span{color:var(--mute);font-size:24px;letter-spacing:-.01em}
+.gb p{margin:0;color:var(--ink2);font-size:13.5px;line-height:1.45}
+.gb.warm .bar .f{background:linear-gradient(90deg,#F6C998,#E58A3A)}
+
+/* artifact: segments arcs (radial ref) */
+.arcs{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;padding:28px}
+.arcs svg{width:100%;height:auto;display:block}
+.seglist{display:grid;gap:12px}
+.seglist div{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.seglist .bd{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1.5px solid #D6D6DB;color:var(--ink2)}
+.seglist .bd.m{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.seglist small{color:var(--mute);font-size:12.5px;display:block}
+.pl{height:24px;padding:0 9px;border-radius:7px;font-size:12px;display:inline-flex;align-items:center;white-space:nowrap;background:#F0F0F2;color:var(--ink2)}
+.pl.m{background:var(--acc-soft);color:#1A4FBF}
+
+
+
+/* metric tree, IA style */
+.treebox{padding:40px 32px;background:#FAFAFB}
+.ia{position:relative;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.ia svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ia-groups{display:grid;gap:36px}
+.grp{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:center}
+.kids{display:grid;gap:10px;justify-items:start}
+.grp>.pill,.ia-root .pill{justify-self:start}
+.pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #E6E6E9;font-size:13px;white-space:nowrap}
+.pill.root{background:var(--ink);color:#fff;box-shadow:none;height:40px;padding:0 18px;font-size:14px}
+.pill.l2{background:#E8E8EB;box-shadow:none}
+.pill.l2.main{background:var(--acc);color:#fff}
+.rgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:stretch}
+@media (min-width:761px){
+.rgrid .dline{grid-template-columns:118px 1fr;row-gap:2px;column-gap:12px}
+.rgrid .dline b{grid-row:1;grid-column:1}
+.rgrid .dline .cnt{grid-row:2;grid-column:1;text-align:left;font-size:13px;color:var(--mute)}
+.rgrid .dline .dd{grid-row:1 / 3;grid-column:2;gap:3px}
+.rgrid .dline .dd i{width:9px;height:9px}
+}
+.rs{padding:22px 24px}
+.rs .mono{display:block;margin-bottom:10px}
+.rrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rs .rrow:nth-of-type(n){}
+.rrow.n{grid-template-columns:1fr 60px 80px}
+.rrow.head{color:var(--mute);font-size:12.5px}
+.rrow.n span:nth-child(n+2){text-align:right}
+.out{margin:14px 0 0;color:var(--ink2);font-size:14px}
+.deps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px;margin:0 0 40px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.deps img{width:100%;display:block;border-radius:22px}
+@media (max-width:700px){.deps{grid-template-columns:repeat(2,1fr);padding:14px;gap:10px}}
+.bento.dep3{margin-top:16px}
+.bento.dep2{grid-template-columns:1fr 1fr;margin:12px 0 40px}
+.bv.frag{background:#F1F2F4;padding:12px;height:240px}
+.bento.dep2 .bc,.bento.dep3 .bc{padding:12px}
+.bv.frag img{max-width:100%;max-height:100%;width:auto;height:auto}
+.bento.sumb{grid-template-columns:1fr 1fr;margin-top:24px}
+.sumb .bc{padding:20px 20px 22px}
+.sumb .mono{display:block;margin:0 0 8px}
+.bento.sumb .bc p{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
+.sumgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:24px}
+.sum{border-radius:16px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.sum .mono{display:block;margin-bottom:10px}
+.sum.dark{background:#141416;border-color:#141416;color:#fff;display:flex;flex-direction:column}
+.sum.dark .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#C9CBD1;line-height:1.5}
+.sum.dark .mono{color:#9A9CA3}
+.sum h3{margin:0 0 20px;font:500 22px/1.25 Geist;letter-spacing:-.01em}
+.mods{display:flex;flex-wrap:wrap;gap:8px}
+.mods span{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px}
+.mods svg{width:18px;height:18px;color:#8FB0FF}
+.mets{display:grid;gap:8px}
+.mets div{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.mets small{display:block;font-size:12px;color:var(--mute)}
+.mets b{display:block;font-weight:500;font-size:16px;margin-top:2px;color:var(--acc)}
+.sum .v2{margin:14px 2px 0;font-size:14px;color:var(--ink2)}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px;margin-top:20px;border-radius:20px;background:#F3F3F5}
+.bc{background:#fff;border-radius:14px;padding:12px 12px 20px;box-shadow:0 1px 2px rgba(20,22,26,.04)}
+.bc h3{margin:18px 8px 6px;font:500 15px/1.3 Geist;color:var(--ink)}
+.bc p{margin:0 8px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.bv{height:200px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#fff 0 30%,transparent 31%),repeating-radial-gradient(circle at 50% 50%,#F5F5F7 0 1px,#FAFAFB 1px 14px)}
+.bv.art{background:#F3F3F5;overflow:hidden;align-items:flex-start;padding-top:18px}
+.bv.art img{width:88%;height:auto;max-height:none;border-radius:8px;box-shadow:0 10px 24px -12px rgba(20,22,26,.3),0 0 0 1px #E6E7EA;background:#fff}
+.bc .bsrc{margin:10px 8px 0;font-size:11.5px;color:var(--mute)}
+.mini{background:#fff;border-radius:12px;box-shadow:0 8px 24px -10px rgba(20,22,26,.22),0 0 0 1px #EEEFF2;padding:12px;font-size:12px}
+.mdep{width:214px;display:grid;gap:9px}
+.mrow{display:flex;gap:8px;align-items:center}.mrow b{display:block;font-weight:500;font-size:12px}.mrow small{color:var(--mute);font-size:10.5px}
+.mc{width:24px;height:24px;border-radius:50%;flex:none}.mc.trx{background:#EF0027}
+.mchip{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;justify-self:start;height:22px;padding:0 8px;border-radius:7px;background:#FDF1E7;color:#B4611C;font-size:10.5px;font-weight:500}
+.mchip svg{width:12px;height:12px}
+.mbtn{height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:500;background:var(--acc);color:#fff}
+.mbtn.off{background:#ECEDF0;color:#A3A6AD}
+.mlim{width:210px;padding:14px 14px 12px}
+.mlab,.mlab2{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mute)}
+.mlab span:last-child{font-weight:500;color:var(--ink)}
+.mtrack{position:relative;display:flex;gap:3px;height:8px;margin:8px 0}
+.mtrack i{display:block;height:8px;border-radius:4px}
+.mtrack .ok{flex:1;background:var(--acc)}
+.mtrack .need{flex:.55;background:repeating-linear-gradient(135deg,#E4E6EA 0 4px,#F4F5F7 4px 8px)}
+.mtrack .mk{position:absolute;left:64.5%;top:-4px;width:3px;height:16px;border-radius:2px;background:var(--ink)}
+.mlab2 .b{color:var(--acc);font-weight:500}
+.mflow{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 16px}
+.mp{height:24px;padding:0 10px;border-radius:7px;background:#F1F3F6;display:flex;align-items:center;font-size:11px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.mp.on{background:var(--acc);color:#fff}
+.rgrid.rg2{grid-template-columns:1fr 1fr}
+.st3{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.st3 span{height:40px;padding:0 16px;border-radius:12px;background:#F1F1F2;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.st3 b{font:500 20px/1 Geist;letter-spacing:-.02em;color:var(--ink)}
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ic{grid-column:span 2;border:1px solid #E7E7EA;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ic.w3{grid-column:span 3}
+.ic .who{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ic p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink);text-wrap:pretty}
+.ic p.c{margin-top:6px;padding:5px 10px;border-radius:8px;background:#F3F3F5;font-size:13px;line-height:1.4;color:var(--ink2)}
+.sol2{margin-top:40px}
+.sdesc{margin:12px 0 0;max-width:680px;font-size:15px;line-height:1.55;color:var(--ink)}
+.smed{margin-top:14px}
+.smed .deps{margin:0}
+.sol2 h3{margin:0 0 8px;font:500 17px/1.3 Geist;letter-spacing:-.01em;color:var(--ink)}
+.flow{position:relative;display:flex;align-items:stretch;gap:28px;padding:0}
+.nd{position:relative;z-index:1;flex:1;min-width:0;background:#F3F3F5;border-radius:12px;padding:10px 14px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+.nd .l{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);line-height:1.3}
+.nd .x{display:block;font-size:13.5px;line-height:1.35;color:var(--ink);text-wrap:pretty}
+.wire{position:absolute;z-index:0;top:50%;height:0;border-top:1.4px solid #6B6B72;transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.wire:before,.wire:after{content:"";position:absolute;top:-5px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.4px #6B6B72}
+.wire:before{left:-4px}.wire:after{right:-4px}
+.flow.in .nd{opacity:1;transform:none}
+.flow.in .wire{transform:none}
+.flow.in .n2{transition-delay:.75s}.flow.in .n3{transition-delay:1.5s}
+.flow.in .w1{transition-delay:.35s}.flow.in .w2{transition-delay:1.1s}
+@media (prefers-reduced-motion:reduce){.nd,.wire{transition:none;opacity:1;transform:none}}
+
+.rsx{padding:22px 24px 10px}
+.rsx-st{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.rsx-st span{height:34px;padding:0 14px;border-radius:999px;background:#F3F3F5;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2)}
+.rsx-st b{font:600 16px/1 Geist;color:var(--ink)}
+.rsx-h,.rsx-r{display:grid;grid-template-columns:170px 1fr 1fr;gap:20px;align-items:start}
+.rsx-h{padding:0 0 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.rsx-r{padding:14px 0;border-top:1px solid var(--line)}
+.rsx-r .who{justify-self:start;height:26px;padding:0 10px;border-radius:999px;background:#F1F3F6;font-size:12.5px;font-weight:500;color:var(--ink2);display:inline-flex;align-items:center;white-space:nowrap}
+.rsx-r p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+.rsx-r p.cost{color:var(--ink2)}
+.chain{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center;margin:0 0 16px}
+.ck{padding:2px 0;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.ck .mono{display:block;margin-bottom:4px}
+.ck p{margin:0;font-size:14px;line-height:1.45;color:var(--ink);text-wrap:pretty}
+.ck-p p{color:#9A4E12}
+.ck-m p{color:#0B7A47}
+.cl{height:1.5px;background:var(--line);position:relative;overflow:hidden;margin:0 8px}
+.cl:after{content:"";position:absolute;inset:0;background:#B5B8BE;transform:scaleX(0);transform-origin:left;transition:transform .6s ease}
+.chain.in .ck{opacity:1;transform:none}
+.chain.in .ck:nth-of-type(2){transition-delay:.45s}
+.chain.in .ck:nth-of-type(3){transition-delay:.9s}
+.chain.in .cl:after{transform:scaleX(1)}
+.chain.in .cl:nth-of-type(1):after{transition-delay:.25s}
+.chain.in .cl:nth-of-type(2):after{transition-delay:.7s}
+.fr1{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:36px 24px;border-radius:20px;background:#F1F2F4}
+.fr1 img{max-width:100%;height:auto;border-radius:12px;box-shadow:0 14px 30px -18px rgba(20,22,26,.3)}
+.bento.dep1{grid-template-columns:1fr;margin:0}
+.bento.dep2{grid-template-columns:1fr 1fr;margin:0}
+.bv.frag{background:#F1F2F4;padding:16px;height:240px}
+.bv.frag.tall{height:420px}
+.bv.frag img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 12px 28px -16px rgba(20,22,26,.25)}
+@media (prefers-reduced-motion:reduce){.ck,.cl:after{transition:none;opacity:1;transform:none}}
+
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 12px}
+.stat3 div{background:#F3F3F5;border-radius:16px;padding:20px 22px}
+.stat3 b{display:block;font:600 44px/1 Geist;letter-spacing:-.03em;color:var(--ink)}
+.stat3 span{display:block;margin-top:8px;font-size:14px;color:var(--ink2)}
+.insg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.insg .ins{grid-column:span 2}.insg .ins:nth-child(n+4){grid-column:span 3}
+.ins{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.ins .who{align-self:flex-start;height:26px;padding:0 10px;border-radius:999px;background:#F1F3F6;font-size:12px;font-weight:500;color:var(--ink2);display:inline-flex;align-items:center}
+.ins p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.ins p.cost{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+.meta2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
+.meta2>div{background:#F3F3F5;border-radius:12px;padding:12px 16px}
+.meta2 .mono{display:block;margin-bottom:4px}
+.meta2 p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+
+.sol{margin-top:40px}
+.sol h3{margin:0 0 12px;font:500 17px/1.3 Geist;color:var(--ink)}
+.fsr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px;margin-bottom:16px;border-radius:20px;background:#F3F3F5}
+.fs{background:#fff;border-radius:14px;padding:16px 18px 18px;box-shadow:0 1px 2px rgba(20,22,26,.04)}
+.fs .mono{display:block;margin-bottom:8px}
+.fs p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.sol .deps{margin-bottom:0}
+.rtab{max-height:560px;margin-top:4px}
+.rtab img{width:100%;display:block}
+.rtab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.rtab-open{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;display:inline-flex;align-items:center;font-size:14px;font-weight:500;text-decoration:none}
+.bento.chk .bc{padding:18px 20px 20px}
+.bento.chk .bc .mono{display:block;margin-bottom:8px}
+.bento.chk .bc p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
+
+.pflow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:28px;margin-top:4px}
+.ps{height:36px;padding:0 14px;border-radius:999px;background:#F1F3F6;display:inline-flex;align-items:center;font-size:14px;color:var(--ink);white-space:nowrap}
+.ps.bank{background:#FDF1E7;color:#9A4E12}
+.par{color:#B5B8BE;font-size:16px}
+.hyp{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;padding:28px}
+.hyp p{margin:0;font-size:15px;line-height:1.6}
+.hyp .mini{justify-self:center}
+.ma{font-size:10px;color:#B5B8BE;line-height:1}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0;background:none;border:0;overflow:visible}
+.ph>div{padding:22px 24px;border-radius:14px}
+.ph .pr{background:#FDF1E7}
+.ph .hy{background:#E9F6EE}
+.ph .pr .mono{color:#B4611C}
+.ph .hy .mono{color:#1F7A47}
+.limit{display:flex;gap:14px;align-items:flex-start;margin:24px 0 16px;padding:18px 20px;border-radius:14px;background:var(--acc-soft);color:#1A3F8F}
+.limit .li{flex:none;width:22px;height:22px;margin-top:1px;color:var(--acc)}
+.limit b{display:block;font-weight:500;font-size:14px;margin-bottom:2px;color:var(--acc)}
+.limit p{margin:0;font-size:15px;line-height:1.55;color:#22324F}
+
+.ph .mono{display:block;margin-bottom:10px}
+.ph p{margin:0;font-size:16px;line-height:1.55}
+.src{margin:0;padding:0 28px 22px;color:var(--mute);font-size:13px}
+.dots .mono{display:block;margin-bottom:2px}
+.opening{margin:64px 0 72px;max-width:680px}
+.shot{padding:24px 24px 0}
+.shot img{border-radius:8px 8px 0 0;box-shadow:0 0 0 1px var(--line)}
+.shotm{padding:24px 40px 0;height:420px;overflow:hidden}
+.shotm img{border-radius:20px 20px 0 0;box-shadow:0 0 0 1px var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fx .card{padding:22px}
+.fx h3{margin:0 0 10px;font:500 15px/1.3 Geist}
+.fx ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink2);font-size:14px;line-height:1.55}
+.fx li{display:grid;grid-template-columns:8px 1fr;gap:10px}
+.fx li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink2);margin-top:8.5px}
+
+
+.nimg{display:block;padding:24px 24px 0}
+.nimg img{border-radius:10px 10px 0 0;box-shadow:0 0 0 1px var(--line)}
+.nextcase{margin:0}
+.page.nextpage{margin-top:56px;min-height:auto;padding-top:64px;padding-bottom:72px}
+.next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:112px;padding:22px 24px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:background .25s}
+.next:hover{background:#F1F1F3}
+.next b{display:block;font:400 22px/1.2 Geist;letter-spacing:-.01em;margin-top:2px}
+.next .ic{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.next:hover .ic{transform:translateX(4px)}
+
+@media (max-width:980px){.page{padding:40px 24px 80px}.ruler{display:none}}
+@media (max-width:760px){
+  .grid2,.two,.fx,.arcs,.ph,.rgrid,.rgrid.rg2,.bento,.hyp,.fsr,.insg,.meta2,.bento.dep2{grid-template-columns:1fr}
+  .ig{grid-template-columns:1fr}.ic,.ic.w3{grid-column:auto}.flow{flex-direction:column;gap:12px}.wire{display:none}
+  .rsx-h{display:none}.rsx-r{grid-template-columns:1fr;gap:6px}
+  .chain{grid-template-columns:1fr;gap:10px}.cl{display:none}
+  .insg .ins,.insg .ins:nth-child(n+4){grid-column:auto}
+  .stat3 b{font-size:34px}.stat3 div{padding:16px}
+  .pflow{flex-direction:column;align-items:flex-start}.par{transform:rotate(90deg);margin-left:14px}
+  .bento.dep2,.bento.dep3,.sumgrid,.bento.sumb{grid-template-columns:1fr}
+  .grid2[style]{grid-template-columns:1fr!important}
+
+  .gbars{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .facts{grid-template-columns:1fr;gap:12px}
+  .top{margin-bottom:56px}
+  .web{padding:14px 14px 0}
+  .phone{padding:20px 28px 0;height:480px}
+  .dline{grid-template-columns:1fr auto;gap:8px}
+  .dline .dd{grid-column:1 / -1;grid-row:2}
+  .dline .dd i{width:11px;height:11px}
+  .ia,.grp{grid-template-columns:1fr;gap:12px}
+  .ia svg.lines{display:none}
+  .ia-groups{gap:20px}
+  .kids{padding-left:16px;border-left:1px solid #DDDDE1}
+  .treebox{padding:24px 18px}
+  .pill{white-space:normal;height:auto;min-height:34px;padding:7px 14px}
+  .gb .big{font-size:44px}
+  section{margin-top:80px}
+  .quote{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.deep{transition:none}}
+</style>
+</head>
+<body>
+
+<main class="page">
+  <div class="wrap">
+    <header class="top"><nav class="crumb"><a href="../../index.html#cases">Кейсы</a><span class="mono" style="font-size:12px">/</span><span>Кабинет партнёра Alif</span></nav></header>
+
+    <div class="intro">
+      <h1>Кабинет партнёра Alif</h1>
+      <p>Сделала редизайн кабинета партнёров банка для управления товарами и заказами на маркетплейсе Alif Shop.</p>
+    </div>
+
+    <div class="card film"><video src="alif-motion2.mp4?v=1130g" poster="poster-alif2.jpg?v=1130g" autoplay muted loop playsinline aria-label="Заявка в кабинете, передача курьеру и выдача товара по коду"></video></div>
+    <div class="facts">
+      <div><span class="mono">Роль</span><b>Продуктовый дизайнер</b></div>
+      <div><span class="mono">Для кого</span><b>Магазины‑партнёры Alif Shop</b></div>
+      <div><span class="mono">Статус</span><b>Внедрён и используется</b></div>
+    </div>
+  </div>
+
+  <section><div class="wrap">
+    <h2>Вайрфрейм и результат</h2>
+    <div class="card"><div class="web"><div class="cmp" data-cmp>
+      <img src="delivery-res.png?v=1130b" alt="Доставка и самовывоз">
+      <div class="wfw"><img src="wf-delivery.png?v=1130b" alt=""></div>
+      <span class="tl">Вайрфрейм</span><span class="tr">Результат</span><div class="h"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Сравнить вайрфрейм и результат: доставка и самовывоз">
+    </div></div></div>
+    <div class="grid2">
+      <div class="card"><div class="web"><div class="cmp" data-cmp>
+      <img src="order-detail-res.png?v=1130b" alt="Заявка">
+      <div class="wfw"><img src="wf-order-detail.png?v=1130b" alt=""></div>
+      <div class="h"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Сравнить вайрфрейм и результат: заявка">
+    </div></div></div>
+      <div class="card"><div class="web"><div class="cmp" data-cmp>
+      <img src="price-insight-res.png?v=1130b" alt="Цены в других магазинах">
+      <div class="wfw"><img src="wf-price-insight.png?v=1130b" alt=""></div>
+      <div class="h"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Сравнить вайрфрейм и результат: цены в других магазинах">
+    </div></div></div>
+    </div>
+  </div></section>
+
+  <div class="wrap" id="deepwrap">
+    <div class="more"><button class="btn plus" id="breakdown" aria-expanded="false" onclick="toggleDeep()"><span class="lbl">Разбор кейса</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+
+    <div class="deep"><div>
+      <section>
+        <p class="opening">Alif, крупнейший банк Таджикистана с 2&nbsp;млн+ активных клиентов, работает по принципам исламского банкинга. На собственном маркетплейсе Alif Shop банк финансирует покупки в рассрочку, а магазины‑партнёры обрабатывают заказы и выдают товары клиентам.</p>
+        <p class="opening" style="margin-top:-56px">Моя роль: продуктовый дизайнер. Вместе с UX‑исследователем провела интервью, спроектировала структуру кабинета, сценарии и интерфейс веб‑ и мобильной версии.</p>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Проблема</h2></div>
+        <p class="lead" style="margin:0">С ростом числа магазинов росли ручные операции и обращения партнёров, и вся нагрузка ложилась на модераторов и колл‑центр. Админку делали для модераторов, поэтому заявка, оформление и выдача шли через сотрудников банка. Банк пришёл с задачей: обслуживать больше заказов без роста команды сопровождения.</p>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Исследование</h2></div>
+        <p class="lead">17 глубинных интервью показали, где заказ ждёт банк и во что это обходится.</p>
+        <div class="st3"><span><b>8</b>модераторов</span><span><b>7</b>партнёров</span><span><b>2</b>CDO‑менеджера</span></div>
+        <div class="ig">
+          <div class="ic"><span class="who">Партнёры</span><p>Узнают о заявке только по&nbsp;звонку колл‑центра</p><p class="c">Выдача рассрочки откладывается</p></div>
+          <div class="ic"><span class="who">Партнёры</span><p>Оформляют на терминале, а&nbsp;терминалов мало</p><p class="c">Отменённый заказ: потерянная рассрочка</p></div>
+          <div class="ic"><span class="who">Курьеры</span><p>Звонят операторам, чтобы отметить доставку</p><p class="c">Каждая выдача стоит времени оператора</p></div>
+          <div class="ic w3"><span class="who">Модераторы и партнёры</span><p>Товар с маркетплейса вводят заново</p><p class="c">Время модераторов уходит на повторы</p></div>
+          <div class="ic w3"><span class="who">Партнёры</span><p>С вопросами идут в три разных отдела</p><p class="c">Поддержка растёт вместе с числом магазинов</p></div>
+        </div>
+        <p class="lead" style="margin:24px 0 0">Вывод: почти любое действие с заказом шло через сотрудника банка или терминал. Фокус: дать партнёру самому вести заказ от заявки до выдачи, а банку оставить проверки.</p>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Гипотеза</h2></div>
+        <div class="card hyp">
+          <p>Если партнёр сам принимает заявку, оформляет заказ и выдаёт товар, он перестанет ждать банк, а расходы банка будут расти медленнее числа заказов.</p>
+          <div class="mini mflow"><span class="mp">Заявка партнёру</span><span class="ma">↓</span><span class="mp">Оформление в кабинете</span><span class="ma">↓</span><span class="mp on">Выдача товара</span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Дерево метрик</h2></div>
+        <p class="lead">Цель бизнеса: больше заказов той же командой. Главная метрика: доля заказов без помощи банка. Она показывает, работает ли гипотеза. Вторая ветка: трудозатраты банка на заказ. Отмены и ошибки оформления не должны расти.</p>
+        <div class="card treebox"><div class="ia" id="tree">
+          <svg class="lines" id="lines" aria-hidden="true"></svg>
+          <div class="ia-root"><span class="pill root" id="t-root">Больше заказов той же командой</span></div>
+          <div class="ia-groups">
+            <div class="grp"><span class="pill l2 main" id="t-nsm">Доля заказов без помощи банка</span>
+              <div class="kids"><span class="pill" id="t-a1">Время до первой реакции</span><span class="pill" id="t-a2">Заказы без терминала</span><span class="pill" id="t-a3">Заказы с отметкой выдачи</span></div></div>
+            <div class="grp"><span class="pill l2" id="t-g">Трудозатраты банка на заказ</span>
+              <div class="kids"><span class="pill" id="t-c1">Обращения на 100 заказов</span><span class="pill" id="t-c2">Партнёры на модератора</span></div></div>
+          </div>
+        </div></div>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Решения</h2></div>
+        <div class="sol2">
+          <div class="flow"><div class="nd n1"><span class="l">Боль</span><span class="x">Ждут звонка колл‑центра</span></div><div class="nd n2"><span class="l">Решение</span><span class="x">Заявка в уведомлениях, открывается в один клик</span></div><div class="nd n3"><span class="l">Метрика</span><span class="x">Конверсия заявки в выданную рассрочку</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
+          <p class="sdesc">Партнёр видит новую заявку в уведомлениях и открывает её в один клик. Колл‑центр больше не нужен, чтобы заказ начал двигаться.</p>
+          <div class="smed"><div class="card"><div class="shot"><img src="notifications-ru.webp?v=1130g" alt="Уведомления" loading="lazy"></div></div></div>
+        </div>
+        <div class="sol2">
+          <div class="flow"><div class="nd n1"><span class="l">Боль</span><span class="x">Мало терминалов, бывают сбои</span></div><div class="nd n2"><span class="l">Решение</span><span class="x">Подпись по коду, вручную по карте Салом</span></div><div class="nd n3"><span class="l">Метрика</span><span class="x">Доля заказов без терминала</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
+          <p class="sdesc">Заявка приходит из маркетплейса уже с данными клиента, остаётся подписать её по коду. Если клиент пришёл в магазин с картой Салом, партнёр оформляет заявку вручную.</p>
+          <div class="smed"><div class="card"><div class="shot"><img src="order-detail-ru.webp?v=1130g" alt="Оформление заявки" loading="lazy"></div></div></div>
+        </div>
+        <div class="sol2">
+          <div class="flow"><div class="nd n1"><span class="l">Боль</span><span class="x">Курьеры звонят операторам</span></div><div class="nd n2"><span class="l">Решение</span><span class="x">Передача курьеру и выдача по коду с телефона</span></div><div class="nd n3"><span class="l">Метрика</span><span class="x">Доля заказов без помощи банка</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
+          <p class="sdesc">Самовывоз и доставка разделены. Сотрудник магазина передаёт заказ курьеру и выдаёт товар по коду клиента прямо с телефона, без звонка оператору.</p>
+          <div class="smed"><div class="deps"><img src="phone-courier-ru.png?v=1130g" alt="Выбор курьера" loading="lazy"><img src="phone-courier-assigned-ru.png?v=1130g" alt="Курьер назначен" loading="lazy"><img src="phone-send-code-ru.png?v=1130g" alt="Отправка кода клиенту" loading="lazy"><img src="phone-code-ru.png?v=1130g" alt="Ввод кода клиента" loading="lazy"></div></div>
+        </div>
+        <div class="sol2">
+          <div class="flow"><div class="nd n1"><span class="l">Боль</span><span class="x">Товар вводят заново</span></div><div class="nd n2"><span class="l">Решение</span><span class="x">Поиск готовой карточки: 2 шага вместо 4</span></div><div class="nd n3"><span class="l">Метрика</span><span class="x">Время вывода товара на маркетплейс</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
+          <p class="sdesc">Если товар уже продаётся на маркетплейсе, партнёр берёт готовую карточку: 2 шага вместо 4. Цены других магазинов видны прямо в форме. Поиск добавили после теста прототипа.</p>
+          <div class="smed"><div class="grid2" style="grid-template-columns:1fr 1fr;margin-top:0"><div class="card"><div class="shot"><img src="product-search-ru.webp?v=1130g" alt="Поиск готовой карточки" loading="lazy"></div></div><div class="card"><div class="shot"><img src="price-insight-ru.webp?v=1130g" alt="Цены в других магазинах" loading="lazy"></div></div></div></div>
+        </div>
+        <div class="sol2">
+          <div class="flow"><div class="nd n1"><span class="l">Боль</span><span class="x">Вопросы в трёх отделах</span></div><div class="nd n2"><span class="l">Решение</span><span class="x">Один чат и раздел модерации</span></div><div class="nd n3"><span class="l">Метрика</span><span class="x">Стоимость поддержки: обращения на 100 заказов</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
+          <p class="sdesc">Вместо трёх отделов один чат с поддержкой. Банк контролирует магазины и товары в разделе модерации.</p>
+          <div class="smed"><div class="card"><div class="shot"><img src="chat-ru.webp?v=1130g" alt="Чаты и поддержка" loading="lazy"></div></div></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="kick"><h2>Ожидаемый эффект</h2></div>
+        <div class="fx">
+          <div class="card"><h3>Для партнёра</h3><ul><li>Быстрая выдача товаров: данные клиента уже в заявке, остаётся передать товар и завершить сделку.</li><li>Контроль товарооборота: заказы, товары и цены на маркетплейсе в одном кабинете.</li><li>Независимость от банка и электронное подписание заявки вместо терминала.</li></ul></div>
+          <div class="card b"><h3>Для банка</h3><ul><li>Больше выданных рассрочек без роста команды сопровождения.</li><li>Ниже стоимость обработки заказа: меньше звонков и ручных операций.</li><li>Автоматизация процессов: заявка, оформление и выдача проходят без операторов.</li></ul></div>
+        </div>
+        <div class="bento sumb">
+          <div class="bc"><span class="mono">Итог</span><p>Кабинет запущен: партнёры сами ведут заказы до выдачи, банк видит каждый заказ и проверяет товары.</p></div>
+          <div class="bc"><span class="mono">Дальше</span><p>Массово менять цены, подарки и остатки в каталоге и автоматически скрывать устаревшие товары.</p></div>
+        </div>
+      </section>
+    </div></div>
+
+  </div>
+</main>
+<main class="page nextpage" aria-label="Следующий кейс">
+  <div class="wrap">
+    <section class="nextcase">
+      <span class="mono">Следующий кейс</span>
+      <h2 style="margin-top:10px">Кабинет нового брокера</h2>
+      <p class="lead">Клиентский кабинет EAJ Trader с быстрым стартом торговли: от открытия счёта до пополнения и первой сделки.</p>
+      <div class="card nimg"><img src="../case-eaj/poster-dep.jpg" alt="Кабинет нового брокера" loading="lazy"></div>
+      <div class="more" style="justify-content:flex-start;margin-top:20px"><a class="btn" href="../../reader.html#eaj">Следующий кейс: Кабинет нового брокера</a><a class="btn soft" href="../../index.html#cases">Все кейсы</a></div>
+    </section>
+  </div>
+</main>
+
+<script src="../../case-chrome.js"></script>
+<script>
+// compare sliders
+document.querySelectorAll('[data-cmp]').forEach(c=>{const inp=c.querySelector('input');const set=v=>c.style.setProperty('--x',v+'%');inp.addEventListener('input',()=>set(inp.value));
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();let t0=null;const st=t=>{if(!t0)t0=t;const k=(t-t0)/1600;if(k>1){set(50);inp.value=50;return}set(50+18*Math.sin(k*Math.PI*2)*(1-k));requestAnimationFrame(st)};requestAnimationFrame(st)}})},{threshold:.2});io.observe(c);}});
+// metric tree curves (IA style)
+function drawTree(){const tree=document.getElementById('tree'),svg=document.getElementById('lines');if(!tree||getComputedStyle(svg).display==='none')return;const R=tree.getBoundingClientRect();if(!R.width)return;
+ const pt=(id,side)=>{const b=document.getElementById(id).getBoundingClientRect();return [side==='r'?b.right-R.left:b.left-R.left,b.top-R.top+b.height/2]};
+ const link=(a,b)=>{const [x1,y1]=pt(a,'r'),[x2,y2]=pt(b,'l');const mx=x1+(x2-x1)*.55;return `<path d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="#BDBDC2" stroke-width="1"/><circle cx="${x2-2}" cy="${y2}" r="2" fill="#BDBDC2"/>`};
+ const dot=id=>{const [x,y]=pt(id,'r');return `<circle cx="${x+2}" cy="${y}" r="2.2" fill="#77777D"/>`};
+ svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
+ const G={'t-nsm':['t-a1','t-a2','t-a3'],'t-g':['t-c1','t-c2']};
+ let h=dot('t-root');Object.keys(G).forEach(p=>{h+=link('t-root',p)+dot(p);G[p].forEach(c=>h+=link(p,c))});svg.innerHTML=h;}
+addEventListener('resize',drawTree);
+function setDeep(o){const w=document.getElementById('deepwrap');w.classList.toggle('open',o);document.getElementById('breakdown').setAttribute('aria-expanded',o);document.querySelector('#breakdown .lbl').textContent=o?'Скрыть разбор':'Разбор кейса';setTimeout(drawTree,650);requestAnimationFrame(drawTree)}
+function toggleDeep(){setDeep(!document.getElementById('deepwrap').classList.contains('open'))}
+if(location.search.includes('open'))setDeep(true);
+document.fonts&&document.fonts.ready.then(drawTree);
+</script>
+<script>
+(()=>{const fl=document.querySelectorAll('.flow');
+const wires=()=>fl.forEach(f=>{const n=f.querySelectorAll('.nd'),w=f.querySelectorAll('.wire'),fr=f.getBoundingClientRect();[0,1].forEach(i=>{const a=n[i].getBoundingClientRect(),b=n[i+1].getBoundingClientRect();w[i].style.left=(a.right-fr.left)+'px';w[i].style.width=Math.max(0,b.left-a.right)+'px'})});
+wires();addEventListener('resize',wires);document.getElementById('breakdown')&&document.getElementById('breakdown').addEventListener('click',()=>setTimeout(wires,600));setTimeout(wires,800);
+if(!('IntersectionObserver' in window)){fl.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){wires();e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});fl.forEach(e=>io.observe(e))})();
+</script>
+</body>
+</html>

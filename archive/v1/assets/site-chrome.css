@@ -1,0 +1,61 @@
+/* Shared site chrome: top nav pill and the floating case switcher.
+   Loaded last on every page so all pages share one header and one switcher. */
+
+/* ---------- top nav ---------- */
+.top .navrow{padding-block:12px}
+.site-nav{
+  position:static;transform:none;display:flex;align-items:center;gap:2px;
+  padding:5px;border-radius:999px;
+  border:1px solid rgba(20,20,20,.08);background:rgba(255,255,255,.96);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px -12px rgba(20,20,20,.22),0 2px 6px rgba(20,20,20,.05);
+  font:400 14px/1.2 "Golos Text",system-ui,sans-serif;max-width:100%
+}
+.site-nav.is-nav-hidden{transform:none;opacity:1;pointer-events:auto}
+.site-nav a{text-decoration:none}
+.site-nav .nav-name{
+  display:inline-flex;align-items:center;
+  font:500 14px/1.2 "Golos Text",system-ui,sans-serif;color:#5E605C;
+  margin:0;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s
+}
+.site-nav .nav-name:hover,.site-nav .nav-name:focus-visible,.site-nav .nav-name[aria-current="page"]{background:#F4F4F1;color:#151515}
+.site-nav a.nav-link{
+  font:500 14px/1.2 "Golos Text",system-ui,sans-serif;color:#5E605C;
+  padding:9px 14px;border-radius:999px;white-space:nowrap;position:relative;transition:background .2s,color .2s
+}
+.site-nav a.nav-link::after{content:"";position:absolute;inset:-6px 0}
+.site-nav a.nav-link:hover,.site-nav a.nav-link:focus-visible{background:#F4F4F1;color:#151515}
+.site-nav a.nav-link[aria-current="page"]{background:#F4F4F1;color:#151515}
+.site-nav .lang-toggle{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  font:600 12.5px/1 "Golos Text",system-ui,sans-serif;letter-spacing:.02em;
+  background:#151515;color:#fff;padding:10px 13px;border-radius:999px;margin:0 0 0 4px;transition:background .2s
+}
+.site-nav .lang-toggle::after{content:"";position:absolute;inset:-6px -2px}
+.site-nav .lang-toggle:hover{background:#333}
+.site-nav .lang-toggle:focus-visible{outline:2px solid #137A26;outline-offset:2px}
+@media (max-width:560px){
+  .site-nav .nav-name{display:inline-flex!important}
+  .site-nav .nav-name,.site-nav a.nav-link{padding:9px 10px;font-size:13.5px}
+  .site-nav .lang-toggle{padding:10px 11px}
+}
+
+/* ---------- floating case switcher: two glass pills of one size ---------- */
+.case-floating-nav.cfn{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:max-content;max-width:calc(100vw - 32px);padding:0;background:none;border:0;box-shadow:none;font-family:"Golos Text",system-ui,sans-serif}
+.cfn a.cfn-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:0;padding:0 18px;border-radius:999px;font:400 14px/1.2 "Golos Text",system-ui,sans-serif;letter-spacing:-.005em;color:#151515;text-decoration:none;white-space:nowrap;border:1px solid transparent;background:linear-gradient(rgba(255,255,255,.66),rgba(255,255,255,.66)) padding-box,linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.5) 45%,rgba(20,20,20,.14)) border-box;-webkit-backdrop-filter:blur(20px) saturate(1.6) brightness(1.04);backdrop-filter:blur(20px) saturate(1.6) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(20,20,20,.03),0 1px 2px rgba(20,20,20,.05),0 10px 26px -12px rgba(20,20,20,.24);transition:background .2s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cfn a.cfn-btn{background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)) padding-box,linear-gradient(180deg,#fff,rgba(20,20,20,.14)) border-box}}
+@media (hover:hover){
+  .cfn a.cfn-btn:hover{background:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.86)) padding-box,linear-gradient(180deg,#fff,rgba(255,255,255,.6) 45%,rgba(20,20,20,.16)) border-box;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,20,20,.05),0 14px 30px -12px rgba(20,20,20,.28);transform:translateY(-1px)}
+  .cfn a.cfn-home:hover .cfn-ic svg{transform:translateX(-2px)}
+  .cfn a.cfn-next:hover .cfn-ic svg{transform:translateX(2px)}
+}
+.cfn a.cfn-btn:active{transform:scale(.98)}
+.cfn a.cfn-btn:focus-visible{outline:2px solid #137A26;outline-offset:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 5px #fff}
+.cfn .cfn-ic{flex:none;display:flex;color:inherit;width:auto;height:auto;background:none;border-radius:0}
+.cfn .cfn-ic svg{width:15px;height:15px;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.cfn .cfn-ic path{stroke-width:1.5}
+.cfn .cfn-tx{display:flex;align-items:baseline;min-width:0}
+/* visible text: "All cases" and "Next"; the case title and "Home" stay for screen readers */
+.cfn .cfn-ti,.cfn .cfn-home .cfn-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.cfn .cfn-next .cfn-lab,.cfn .cfn-home .cfn-ti{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:14px;line-height:1.2;font-weight:400;color:inherit;letter-spacing:0;text-transform:none}
+@media (max-width:640px){.cfn a.cfn-btn{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.cfn a.cfn-btn,.cfn .cfn-ic svg{transition:none}.cfn a.cfn-btn:active{transform:none}}
