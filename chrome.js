@@ -45,6 +45,10 @@ const TALK=[
  ['Хотите разобрать кейс на созвоне? <a href="'+TG+'" target="_blank" rel="noopener">Напишите мне</a>.','Want to walk through this case on a call? <a href="'+TG+'" target="_blank" rel="noopener">Message me</a>.'],
  ['Ищете продуктового дизайнера? <a href="'+TG+'" target="_blank" rel="noopener">Давайте поговорим</a>.','Looking for a product designer? <a href="'+TG+'" target="_blank" rel="noopener">Let’s talk</a>.'],
  ['Спасибо, что дочитали! Если что‑то зацепило, <a href="'+TG+'" target="_blank" rel="noopener">пишите</a>.','Thanks for reading this far! If something caught your eye, <a href="'+TG+'" target="_blank" rel="noopener">drop me a line</a>.']];
-const POSES=['ok','heart','blep','omg','time','read','wallet','banana','approved'];
-function talk(key){const t=TALK[Math.floor(Math.random()*TALK.length)],pose=POSES[Math.floor(Math.random()*POSES.length)];
+const POSES=['ok','heart','blep','omg','time','read','wallet','banana','approved','perfect','lick','cool','shock','spa','wizard','smile','tongue'];
+/* pick without repeats within the visit, so the same cat and line do not come back */
+function pickFresh(list,key){let used=[];try{used=JSON.parse(sessionStorage.getItem(key)||'[]')}catch(e){}
+ let left=list.map((_,i)=>i).filter(i=>!used.includes(i));if(!left.length){used=[];left=list.map((_,i)=>i)}
+ const i=left[Math.floor(Math.random()*left.length)];used.push(i);try{sessionStorage.setItem(key,JSON.stringify(used))}catch(e){}return list[i];}
+function talk(key){const t=pickFresh(TALK,'usedTalk'),pose=pickFresh(POSES,'usedCat');
  Guide.say(key,pose,(lang()==='en')?t[1]:t[0]);}
