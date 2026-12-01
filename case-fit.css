@@ -1,8 +1,17 @@
 /* case pages inside the site: same column as the site header (1200px, 24px sides), white canvas.
    Loaded by case-chrome.js (case opened on its own) and injected by reader.html (case inside the feed). */
-html,body{background:#fff!important}
+html,body{background:#ECECEF!important}
 header.top{display:none!important}
 .page{max-width:1200px!important;padding-left:24px!important;padding-right:24px!important;background:#fff}
 .wrap{max-width:1152px!important;margin-left:0!important;margin-right:0!important}
 .wrap p,.wrap h1,.wrap h2,.wrap h3,.wrap ul,.wrap ol,.wrap blockquote{max-width:760px}
 @media (max-width:860px){.page{padding-left:20px!important;padding-right:20px!important}}
+
+/* the case sits on its own sheet; below it, a page break with two small buttons */
+.page{border-radius:0 0 28px 28px;min-height:0!important}
+.casenav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:40px 20px 64px}
+.casenav .cn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--ink,#141416);color:#fff;font:500 14.5px/1 Geist,system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .25s,background .2s}
+.casenav .cn.soft{background:#fff;color:var(--ink,#141416)}
+.casenav .cn:hover{transform:translateY(-2px)}
+.casenav .cn:focus-visible{outline:2px solid var(--ink,#141416);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.casenav .cn{transition:none}.casenav .cn:hover{transform:none}}

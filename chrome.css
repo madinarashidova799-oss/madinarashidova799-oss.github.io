@@ -66,3 +66,8 @@ html,body{overflow-x:clip}
 
 .nextcase .more .btn{white-space:nowrap}
 @media (max-width:400px){.bar .in{gap:8px;padding:0 14px}.bar nav.seg a{padding:0 9px}.bar .act{gap:4px}.lang button{padding:0 7px}.bar .ib{padding:0 9px}}
+
+/* stickers pop in when they scroll into view */
+.pop{opacity:0;scale:.5;translate:0 24px;transition:opacity .35s ease,scale .6s cubic-bezier(.3,1.6,.5,1),translate .6s cubic-bezier(.3,1.6,.5,1)}
+.pop.in{opacity:1;scale:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.pop{opacity:1;scale:1;translate:0 0;transition:none}}

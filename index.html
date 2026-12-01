@@ -14,19 +14,16 @@
 .hero p{margin:0;max-width:600px;color:var(--ink2);font-size:17px;line-height:1.6}
 .hero .now{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .hero .now>span{height:32px;padding:0 12px;border-radius:999px;background:var(--soft);display:inline-flex;align-items:center;font-size:13.5px;color:var(--ink2)}
-@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
-.hire{position:relative;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 56px;margin-left:22px;border-radius:999px;background:#fff;font-size:14.5px;font-weight:500;color:var(--ink);isolation:isolate;box-shadow:0 8px 22px -12px rgba(90,85,242,.45);transition:transform .25s}
-.hire::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),#FEB002,#E0408A,#5A55F2,#1F5FE0,#FEB002);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hspin 4s linear infinite;z-index:-1}
-.hire img{position:absolute;left:-14px;bottom:-8px;width:64px;transform-origin:50% 90%;animation:hwig 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(20,22,26,.16))}
-.hire:hover{transform:translateY(-2px)}
-@keyframes hspin{to{--a:360deg}}
-@keyframes hwig{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(6deg) translateY(-3px)}}
-@media (max-width:860px){.hire{margin-left:14px}}
+.hire{position:relative;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:500;overflow:hidden;isolation:isolate;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 24px -14px rgba(20,20,22,.6)}
+.hire svg{animation:hnudge 2.6s ease-in-out 1.2s 4 both}
+.hire:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(20,20,22,.7)}
+.hire:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@keyframes hnudge{0%,60%,100%{transform:translate(0,0)}30%{transform:translate(3px,-3px)}}
 .hs{display:flex;align-items:center;gap:14px}
 .hst{width:78px;height:auto;transform:rotate(var(--r));filter:drop-shadow(0 6px 10px rgba(20,22,26,.14));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .hs:hover .hst{transform:rotate(0) scale(1.08)}
 @media (max-width:860px){.hst{width:60px}}
-@media (prefers-reduced-motion:reduce){.hire::before,.hire img{animation:none}}
+@media (prefers-reduced-motion:reduce){.hire,.hire svg{animation:none;transition:none}.hire:hover{transform:none}}
 .hero .row{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
 h2{margin:0 0 20px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 section{padding:56px 0}
@@ -60,15 +57,15 @@ section{padding:56px 0}
       <h1 data-en="Madina Rashidova, product designer">Мадина Рашидова, продуктовый дизайнер</h1>
       <p data-en="I design and ship complex B2B and B2C products: banking admin panels, client accounts and mobile apps.">Проектирую и запускаю сложные B2B‑ и B2C‑продукты: банковские админ‑панели, личные кабинеты и мобильные приложения.</p>
       <div class="now"><span data-en="4+ years in product design">Больше 4 лет в продуктовом дизайне</span>
-        <a class="hire" href="https://t.me/Madina_Rashidova" target="_blank" rel="noopener"><img src="assets/cats/cat-ok.webp" alt=""><span data-en="Looking for a product team">Ищу продуктовую команду</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        <a class="hire" href="https://t.me/Madina_Rashidova" target="_blank" rel="noopener"><span data-en="Looking for a product team">Ищу продуктовую команду</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </div>
   </div>
 
-  <section id="cases" style="padding-bottom:20px"><h2 class="hs"><span data-en="Case studies">Кейсы</span><img class="hst" src="assets/cats/cat-cool.webp" alt="" style="--r:-8deg"></h2></section>
+  <section id="cases" style="padding-bottom:20px"><h2 class="hs"><span data-en="Case studies">Кейсы</span></h2></section>
 </main>
 <div class="tiles">
   <a class="tile" href="cases/case-alif-v3/index.html" style="--bg:#FEB002">
-    <div class="stage"><video class="cvid" src="cov/cover-alif.mp4?v=5" poster="cov/cover-alif.jpg?v=5" autoplay muted loop playsinline aria-label="Кабинет партнёра Alif"></video></div>
+    <div class="stage"><video class="cvid" src="cov/cover-alif.mp4?v=6" poster="cov/cover-alif.jpg?v=6" autoplay muted loop playsinline aria-label="Кабинет партнёра Alif"></video></div>
     <div class="cap"><span class="no">01</span><b data-en="Alif partner account">Кабинет партнёра Alif</b><span class="ds" data-en="Bank partners run orders themselves, from request to handover.">Партнёры банка сами ведут заказ от заявки до выдачи.</span><span class="tg" data-en="Fintech · B2B · Shipped">Финтех · B2B · Внедрён</span></div></a>
     <a class="tile" href="cases/case-eaj/v12.html" style="--bg:#F5F5F6">
       <div class="stage"><video class="cvid" src="cov/cover-eaj.mp4?v=3" poster="cov/cover-eaj.jpg?v=3" autoplay muted loop playsinline aria-label="Кабинет нового брокера"></video></div>
@@ -82,7 +79,7 @@ section{padding:56px 0}
 </div>
 <main class="wrap">
   <section>
-    <h2 class="hs"><span data-en="Experience">Опыт</span><img class="hst" src="assets/cats/cat-wizard.webp" alt="" style="--r:6deg"></h2>
+    <h2 class="hs"><span data-en="Experience">Опыт</span><img class="hst pop" src="assets/cats/cat-wizard.webp" alt="" style="--r:6deg"></h2>
     <div class="xp">
       <div class="r"><span class="d" data-en="since April 2026">с апреля 2026</span><div><b>Re-skill</b> <span class="ro" data-en="· Product Owner, product design and frontend">· Product Owner, продуктовый дизайн и фронтенд</span></div><span class="d">EdTech, B2B</span></div>
       <div class="r"><span class="d" data-en="since June 2024">с июня 2024</span><div><b data-en="Profinance / FIBO Group">Профинанс / FIBO Group</b> <span class="ro" data-en="· Product designer">· Продуктовый дизайнер</span></div><span class="d" data-en="Fintech">Финтех</span></div>

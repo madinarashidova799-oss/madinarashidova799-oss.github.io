@@ -52,3 +52,7 @@ function pickFresh(list,key){let used=[];try{used=JSON.parse(sessionStorage.getI
  const i=left[Math.floor(Math.random()*left.length)];used.push(i);try{sessionStorage.setItem(key,JSON.stringify(used))}catch(e){}return list[i];}
 function talk(key){const t=pickFresh(TALK,'usedTalk'),pose=pickFresh(POSES,'usedCat');
  Guide.say(key,pose,(lang()==='en')?t[1]:t[0]);}
+
+/* reveal stickers marked .pop once they enter the viewport */
+addEventListener('DOMContentLoaded',()=>{const els=document.querySelectorAll('.pop');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),120+Math.random()*240);io.unobserve(e.target)}}),{threshold:.35});els.forEach(e=>io.observe(e));});
