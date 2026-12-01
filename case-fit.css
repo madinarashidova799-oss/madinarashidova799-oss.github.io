@@ -10,7 +10,7 @@ header.top{display:none!important}
 /* the case sits on its own sheet; below it, a page break with two small buttons */
 .page{border-radius:0 0 28px 28px;min-height:0!important}
 .casenav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:32px 20px 56px}
-.casenav .cn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:var(--ink,#141416);color:#fff;font:500 13px/1 Geist,system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .25s,background .2s}
+.casenav .cn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 20px;border-radius:999px;background:var(--ink,#141416);color:#fff;font:500 14.5px/1 Geist,system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .25s,background .2s}
 .casenav .cn.soft{background:#fff;color:var(--ink,#141416)}
 .casenav .cn:hover{transform:translateY(-2px)}
 .casenav .cn:focus-visible{outline:2px solid var(--ink,#141416);outline-offset:3px}
