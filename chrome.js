@@ -10,19 +10,25 @@ function setLang(l){try{localStorage.setItem('lang',l)}catch(e){}applyLang()}
 function applyLang(){const l=lang();document.documentElement.lang=l;
  document.querySelectorAll('a[href$="cv.pdf"],a[href$="cv-en.pdf"]').forEach(e=>{e.href=e.getAttribute('href').replace(/cv(-en)?\.pdf$/,l==='en'?'cv-en.pdf':'cv.pdf')});
  document.querySelectorAll('[data-en]').forEach(e=>{if(!e.dataset.ru)e.dataset.ru=e.innerHTML;e.innerHTML=l==='en'?e.dataset.en:e.dataset.ru;});
+ document.querySelectorAll('[data-en-src]').forEach(e=>{if(!e.dataset.ruSrc)e.dataset.ruSrc=e.getAttribute('src');const n=l==='en'?e.dataset.enSrc:e.dataset.ruSrc;if(e.getAttribute('src')!==n){e.setAttribute('src',n);if(e.tagName==='VIDEO'){e.load();e.play&&e.play().catch(()=>{})}}});
+ document.querySelectorAll('[data-en-poster]').forEach(e=>{if(!e.dataset.ruPoster)e.dataset.ruPoster=e.getAttribute('poster');e.setAttribute('poster',l==='en'?e.dataset.enPoster:e.dataset.ruPoster)});
+ document.querySelectorAll('[data-en-aria]').forEach(e=>{if(!e.dataset.ruAria)e.dataset.ruAria=e.getAttribute('aria-label');e.setAttribute('aria-label',l==='en'?e.dataset.enAria:e.dataset.ruAria)});
+ document.querySelectorAll('[data-en-title]').forEach(e=>{if(!e.dataset.ruTitle)e.dataset.ruTitle=e.getAttribute('title');e.setAttribute('title',l==='en'?e.dataset.enTitle:e.dataset.ruTitle)});
+ document.querySelectorAll('[data-en-alt]').forEach(e=>{if(!e.dataset.ruAlt)e.dataset.ruAlt=e.getAttribute('alt');e.setAttribute('alt',l==='en'?e.dataset.enAlt:e.dataset.ruAlt)});
+ document.dispatchEvent(new CustomEvent('langchange',{detail:l}));
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);}
 /* base: path prefix to the portfolio-v2 folder, '' on its own pages, '../../' from a case page */
 function bar(active,extra='',base=''){
  const root=base?'../../':'';/* repo root, for cv.pdf */
  return `<header class="bar" id="bar"><div class="in">
-  <a class="me" href="${base}index.html"><span class="nm">Мадина Рашидова</span></a>
+  <a class="me" href="${base}index.html"><span class="nm" data-en="Madina Rashidova">Мадина Рашидова</span></a>
   <nav class="seg"><a href="${base}index.html#cases" class="${active==='cases'?'on':''}" data-t="cases">Кейсы</a><a href="${base}about.html" class="${active==='about'?'on':''}" data-t="about">Обо мне</a></nav>
   <span class="sp"></span>
   <div class="act">
-   <div class="lang" role="group" aria-label="Язык"><button data-l="ru" onclick="setLang('ru')">RU</button><button data-l="en" onclick="setLang('en')">EN</button></div>
-   <a class="ib cvb" href="${root}cv.pdf" download aria-label="Скачать CV">${ICON.cv}<span class="t" data-t="cv">CV</span></a>
-   <a class="ib" href="mailto:madinarashidova799@gmail.com" aria-label="Почта">${ICON.mail}<span class="t" data-t="mail">Почта</span></a>
+   <div class="lang" role="group" aria-label="Язык" data-en-aria="Language"><button data-l="ru" onclick="setLang('ru')">RU</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+   <a class="ib cvb" href="${root}cv.pdf" download aria-label="Скачать CV" data-en-aria="Download CV">${ICON.cv}<span class="t" data-t="cv">CV</span></a>
+   <a class="ib" href="mailto:madinarashidova799@gmail.com" aria-label="Почта" data-en-aria="Email">${ICON.mail}<span class="t" data-t="mail">Почта</span></a>
    <a class="ib pri" id="tgbtn" href="https://t.me/Madina_Rashidova" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}<span class="t" data-t="tg">Telegram</span></a>
   </div></div>${extra}</header>`;}
 addEventListener('scroll',()=>{const b=document.getElementById('bar');b&&b.classList.toggle('sc',scrollY>4)},{passive:true});
@@ -30,7 +36,7 @@ addEventListener('scroll',()=>{const b=document.getElementById('bar');b&&b.class
 /* guide: one character, shows a line, hides itself, never twice for the same key */
 const Guide={el:null,timer:0,seen:new Set(),
  mount(){const g=document.createElement('div');g.className='guide';g.setAttribute('aria-live','polite');
-  g.innerHTML='<div class="bub"><button class="x" aria-label="Закрыть">×</button><span class="tx"></span></div><img alt="">';document.body.appendChild(g);this.el=g;
+  g.innerHTML='<div class="bub"><button class="x" aria-label="'+(lang()==='en'?'Close':'Закрыть')+'">×</button><span class="tx"></span></div><img alt="">';document.body.appendChild(g);this.el=g;
   g.querySelector('.x').onclick=()=>this.hide(true);},
  say(key,pose,html,ms=7000){if(this.muted||this.seen.has(key)||this.seen.size>=2)return;this.seen.add(key);const g=this.el;
   g.classList.remove('on');clearTimeout(this.timer);
