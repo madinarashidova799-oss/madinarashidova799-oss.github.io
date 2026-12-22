@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('lang')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en-wait')}}catch(e){}</script>
+<style>.en-wait body{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Family Tracker 360 · Madina Rashidova">Семейный трекер 360 · Мадина Рашидова</title>
 <link rel="icon" href="../../favicon.png">
@@ -285,6 +287,15 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 </main>
 <nav class="casenav" aria-label="Кейсы" data-en-aria="Cases"><a class="cn soft" href="../../index.html"><span data-en="Home">Главная</span></a><a class="cn" href="../case-sber/index.html" title="Разделение счёта" data-en-title="Splitting the bill"><span data-en="Next">Дальше</span></a></nav>
 
+<script>
+// English before the first paint: chrome.js loads late (behind the videos) and only repeats this
+(()=>{const h=document.documentElement;if(!h.classList.contains('en-wait'))return;
+try{const each=(sel,f)=>document.querySelectorAll(sel).forEach(f);
+each('[data-en]',e=>{if(!e.dataset.ru)e.dataset.ru=e.innerHTML;e.innerHTML=e.dataset.en});
+[['src','Src'],['poster','Poster'],['aria-label','Aria'],['title','Title'],['alt','Alt']].forEach(([a,k])=>each('[data-en-'+k.toLowerCase()+']',e=>{
+if(!e.dataset['ru'+k])e.dataset['ru'+k]=e.getAttribute(a);e.setAttribute(a,e.dataset['en'+k]);if(k==='Src'&&e.tagName==='VIDEO')e.load()}));
+}finally{h.classList.remove('en-wait')}})();
+</script>
 <script src="../../case-chrome.js"></script>
 <script>
 // metric tree curves (IA style)
