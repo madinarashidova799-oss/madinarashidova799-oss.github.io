@@ -62,23 +62,23 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .wrap .intro p,.wrap .opening,.wrap .sdesc,.wrap .lead,:lang(en) .wrap .intro p,:lang(en) .wrap .opening,:lang(en) .wrap .sdesc,:lang(en) .wrap .lead{max-width:760px}
 
 /* what the project delivered */
-.res3{display:grid;row-gap:28px;margin:0 0 80px}
+.res3{display:grid;row-gap:14px;margin:0 0 80px}
 .res3 h2{margin:0}
-.res2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res2{display:grid;grid-template-columns:1fr;gap:12px}
+.efl{margin:0 0 -16px}
+.effs{margin:0;max-width:760px;font-size:16px;line-height:1.6;color:var(--ink)}
 .r2{background:var(--card);border-radius:20px;padding:22px 24px 24px}
 .r2 ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .r2 li{position:relative;padding-left:16px;font-size:15px;line-height:1.6;color:var(--ink)}
 .r2 li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#B4B8BF}
 .r2note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
 
-/* key screens: phones whole, one shape and one scale; a long screen shows its first view with the tab bar pinned, the full screen opens on click */
-.phones{display:flex;justify-content:center;gap:40px;padding:40px 32px}
-.ph{position:relative;display:block;flex:none;width:min(248px,calc((100svh - 200px)*.4));aspect-ratio:740/1848;border-radius:14%/5.6%;overflow:hidden;background:var(--frag);box-shadow:0 0 0 1px rgba(20,20,22,.07),0 12px 30px -16px rgba(20,20,22,.3);cursor:zoom-in;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+/* key screens: five whole phone screens in iPhone proportions (393x852 pt), one row on desktop; the screen file carries its own rounded corners */
+.phones{display:flex;justify-content:center;gap:24px;padding:40px 32px}
+.ph{position:relative;display:block;flex:1 1 0;min-width:0;max-width:min(232px,calc((100svh - 200px)*.4613));aspect-ratio:393/852;border-radius:14%/6.46%;overflow:hidden;background:var(--frag);box-shadow:0 0 0 1px rgba(20,20,22,.07),0 12px 30px -16px rgba(20,20,22,.3);cursor:zoom-in;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
 .ph:hover{transform:translateY(-2px)}
 .ph:focus-visible{outline-offset:4px}
 .ph>img{position:absolute;left:0;top:0;width:100%;height:auto}
-.ph .tb{position:absolute;left:0;right:0;bottom:0;height:7.47%;overflow:hidden}
-.ph .tb img{position:absolute;left:0;bottom:0;width:100%;height:auto}
 
 /* web screens: full column width, open full size */
 .shot{display:block;width:100%;padding:24px 24px 0;text-align:left;cursor:zoom-in}
@@ -92,7 +92,7 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .zoom::backdrop{background:rgba(20,20,22,.6)}
 .zoom img{flex:none;margin:auto;height:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .zoom.web img{width:min(94vw,1500px);border-radius:12px}
-.zoom.phone img{width:min(420px,88vw);border-radius:32px}
+.zoom.phone img{width:min(420px,88vw,calc(92svh*.4613));border-radius:14%/6.46%}
 
 /* buttons */
 .more{display:flex;justify-content:center;gap:8px;margin-top:64px}
@@ -184,9 +184,6 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .sdesc{margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
 .smed{margin-top:14px}
 /* funding fragments: one surface in the fragments' own grey, every fragment at the same scale */
-.frg{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px;background:var(--frag);align-items:center}
-.frg .col{display:grid;gap:16px}
-.frg .done{width:66.5%;margin:0 auto}
 
 /* after launch */
 .bento.sumb{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;margin-top:20px;border-radius:20px;background:#F0F0F2}
@@ -197,16 +194,15 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 @media (min-width:761px){.shot.fit img{max-width:calc((100svh - 160px)*1.103);margin:0 auto}}
 @media (max-width:980px){.page{padding:40px 24px 80px}}
 @media (max-width:760px){
-  .res2,.duo,.hyp,.rgrid,.frg,.bento.sumb{grid-template-columns:1fr}
+  .res2,.duo,.hyp,.rgrid,.bento.sumb{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr;gap:12px}
   .top{margin-bottom:56px}
-  .res3{row-gap:16px;margin-bottom:72px}
+  .res3{row-gap:12px;margin-bottom:72px}
   .phones{justify-content:flex-start;overflow-x:auto;gap:20px;padding:24px 20px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#C9C9CE transparent}
-  .ph{width:220px;scroll-snap-align:center}
+  .ph{flex:none;width:220px;max-width:none;scroll-snap-align:center}
   .shot{padding:12px 12px 0}
   .zi{top:8px;right:8px;width:32px;height:32px}
   .art{height:200px}
-  .frg{padding:16px;gap:16px}
   .dline{grid-template-columns:1fr auto;gap:8px}
   .dline .dd{grid-column:1 / -1;grid-row:2}
   .dline .dd i{width:11px;height:11px}
@@ -221,7 +217,7 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
   .wire{display:none}
   section{margin-top:80px}
   /* a zoomed web screen is wider than a phone: it opens near actual size and pans */
-  .zoom.web img{width:1100px;max-width:none;margin:16px}
+  .zoom.web img{width:1100px;max-width:none;margin:auto 16px}
 }
 /* headings keep a sans fallback while Geist loads (the font shorthands above name Geist only) */
 .page h1,.page h2,.page h3{font-family:Geist,"Inter",system-ui,sans-serif}
@@ -231,6 +227,41 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
   .ph:hover,.btn:hover{transform:none}
   .nd,.wire{transition:none;opacity:1;transform:none}
 }
+
+/* solutions: whole web screens on a Figma-like canvas with blue links from the pressed element to the next frame (ported from the Alif case) */
+.fp{position:relative;border-radius:14px;background:#F0F0F2 radial-gradient(#D4D4D9 1px,transparent 1.2px) 0 0/18px 18px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.fp.fp-more:after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:linear-gradient(90deg,rgba(240,240,242,0),#F0F0F2 85%);pointer-events:none;border-radius:0 14px 14px 0;transition:opacity .2s}
+.fp.fp-end:after{opacity:0}
+.fp-track{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#C9C9CE transparent;-webkit-overflow-scrolling:touch}
+.fp-more .fp-track{cursor:grab}
+.fp-track.drag{cursor:grabbing;user-select:none}
+.fp-in{position:relative;display:flex;gap:72px;padding:52px 48px 44px;width:max-content;margin:0 auto}
+.fp-fr{flex:none}
+.fp-img{position:relative;display:block;width:100%;cursor:zoom-in;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.fp-img:hover{transform:translateY(-2px)}
+.fp-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fp-img img{-webkit-user-drag:none;user-select:none}
+/* a cabinet frame is shown near actual size (12 px text stays about 9 px), so the canvas scrolls sideways */
+.fp-web .fp-fr{width:min(900px,78vw)}
+.fp-web .fp-img img{border-radius:1.342%/2.078%;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -12px rgba(0,0,0,.18)}
+.fp-hot{position:absolute;pointer-events:none}
+.fp-wire{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+/* phone frames on the canvas: the phone shape and shadow of the key screens, large enough that 12 px text stays about 9 px */
+.fp-mob .fp-fr{width:min(300px,calc((100svh - 200px)*.4613))}
+.fp-mob .fp-img{border-radius:14%/6.46%}
+.fp-mob .fp-img img{border-radius:14%/6.46%;box-shadow:0 0 0 1px rgba(20,20,22,.07),0 12px 30px -16px rgba(20,20,22,.3)}
+/* one phone in a card: centred, at the canvas size */
+.phones.solo .ph{max-width:min(300px,calc((100svh - 200px)*.4613))}
+/* a cropped cabinet screen: rounded top like the window, straight cut at the bottom */
+.shot.crop img{border-radius:1.342% 1.342% 0 0/2% 2% 0 0}
+@media (max-width:760px){
+  .fp-in{gap:40px;padding:40px 20px 24px}
+  .fp-web .fp-fr{width:78vw}
+  .fp-mob .fp-fr{width:min(260px,70vw)}
+  .phones.solo{justify-content:center}
+  .phones.solo .ph{width:min(260px,70vw)}
+}
+@media (prefers-reduced-motion:reduce){.fp-img,.fp.fp-more:after{transition:none}.fp-img:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -262,18 +293,17 @@ v.load()})();
 
   <section><div class="wrap">
     <div class="res3">
-      <h2 data-en="What the project delivered">Что дал проект</h2>
-      <div class="res2">
-        <div class="r2"><span class="mono" data-en="For the trader">Для трейдера</span><ul><li data-en="Funds an account up to $1,000 without document verification and trades right away">Пополняет счёт до $1&nbsp;000 без проверки документов и сразу торгует</li><li data-en="Sees the transfer status and capital across all accounts">Видит статус перевода и капитал по всем счетам</li></ul></div>
-        <div class="r2"><span class="mono" data-en="For the broker">Для брокера</span><ul><li data-en="Higher share of new clients with a first trade within 7 days">Рост доли новых клиентов с первой сделкой за 7 дней</li><li data-en="Higher CR (conversion from first login to first deposit)">Рост CR (конверсия из первого входа в первый депозит)</li><li data-en="Shorter time to first trade (from sign-up to the first trade)">Сокращение time to first trade (время от регистрации до первой сделки)</li></ul><p class="r2note" data-en="Expected impact. We’re measuring the results.">Ожидаемый эффект. Результаты замеряем.</p></div>
-      </div>
+      <h2 data-en="Project impact">Эффект проекта</h2>
+      <p class="effs" data-en="We launched the broker dashboard with a simplified entry and backed the decisions with research and tests. We expect a higher CR (conversion from first login to first deposit).">Запустили кабинет брокера с упрощённым входом, решения проверили исследованием и тестами. Рассчитываем на рост CR (конверсия из первого входа в первый депозит).</p>
     </div>
 
     <h2 data-en="Key screens">Ключевые экраны</h2>
     <div class="card phones">
-      <button type="button" class="ph" aria-label="Открыть крупно: главная на телефоне" data-en-aria="Open full size: home on phone"><img src="m-home.webp?v=13" data-en-src="m-home-en.webp?v=13" alt="Главная на телефоне" data-en-alt="Home on phone" loading="lazy"><span class="tb"><img src="m-home.webp?v=13" data-en-src="m-home-en.webp?v=13" alt="" loading="lazy"></span></button>
-      <button type="button" class="ph" aria-label="Открыть крупно: торговые счета на телефоне" data-en-aria="Open full size: trading accounts on phone"><img src="m-accounts.webp?v=13" data-en-src="m-accounts-en.webp?v=13" alt="Торговые счета на телефоне" data-en-alt="Trading accounts on phone" loading="lazy"><span class="tb"><img src="m-accounts.webp?v=13" data-en-src="m-accounts-en.webp?v=13" alt="" loading="lazy"></span></button>
-      <button type="button" class="ph" aria-label="Открыть крупно: обращение на телефоне" data-en-aria="Open full size: request on phone"><img src="m-claim.webp?v=13" data-en-src="m-claim-en.webp?v=13" alt="Обращение на телефоне" data-en-alt="Request on phone" loading="lazy"></button>
+      <button type="button" class="ph" aria-label="Открыть крупно: главная на телефоне" data-en-aria="Open full size: home on phone"><img src="m-home.webp?v=14" data-en-src="m-home-en.webp?v=14" alt="Главная на телефоне" data-en-alt="Home on phone" loading="lazy"></button>
+      <button type="button" class="ph" aria-label="Открыть крупно: пополнение счёта на телефоне" data-en-aria="Open full size: funding on phone"><img src="m-amount.webp?v=14" data-en-src="m-amount-en.webp?v=14" alt="Пополнение счёта: сумма 500 $" data-en-alt="Funding: amount $500" loading="lazy"></button>
+      <button type="button" class="ph" aria-label="Открыть крупно: счёт пополнен на телефоне" data-en-aria="Open full size: account funded on phone"><img src="m-done.webp?v=14" data-en-src="m-done-en.webp?v=14" alt="Счёт пополнен на 500 $" data-en-alt="Account funded with $500" loading="lazy"></button>
+      <button type="button" class="ph" aria-label="Открыть крупно: торговые счета на телефоне" data-en-aria="Open full size: trading accounts on phone"><img src="m-accounts.webp?v=14" data-en-src="m-accounts-en.webp?v=14" alt="Торговые счета на телефоне" data-en-alt="Trading accounts on phone" loading="lazy"></button>
+      <button type="button" class="ph" aria-label="Открыть крупно: обращение на телефоне" data-en-aria="Open full size: request on phone"><img src="m-claim.webp?v=14" data-en-src="m-claim-en.webp?v=14" alt="Обращение № 20417 на телефоне" data-en-alt="Request #20417 on phone" loading="lazy"></button>
     </div>
     <script>
     /* EN visitors: point screens at the EN files before lazy loading starts, so the RU files are never fetched */
@@ -363,17 +393,12 @@ v.load()})();
         <div class="sol2">
           <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Needs to get in fast and see their capital">Важно быстро зайти и увидеть капитал</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Capital and actions on one screen">Капитал и действия на одном экране</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Started funding">Начали пополнение</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
           <p class="sdesc" data-en="The trader comes in to check the balance and funds the account from the same place.">Трейдер заходит проверить баланс и отсюда же пополняет счёт.</p>
-          <div class="smed"><button type="button" class="card shot fit" aria-label="Открыть крупно: главная кабинета, веб" data-en-aria="Open full size: dashboard home, web"><img src="home.webp?v=13" data-en-src="home-en.webp?v=13" alt="Главная кабинета, веб" data-en-alt="Dashboard home, web" loading="lazy"><span class="zi" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4"/></svg></span></button></div>
-        </div>
-        <div class="sol2">
-          <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Funding only after document verification">Пополнить можно только после проверки документов</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Funding without documents up to $1,000">Пополнение без документов до $1&nbsp;000</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Conversion to first deposit">Конверсия в первый депозит</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
-          <p class="sdesc" data-en="The client enters the amount in dollars and sees it in TRX right away. Up to $1,000 no documents are needed, so funding doesn’t wait for verification.">Клиент вводит сумму в долларах и сразу видит её в TRX. До $1&nbsp;000 документы не нужны, поэтому пополнение не ждёт проверки.</p>
-          <div class="smed"><div class="card frg"><img src="frag-amount.webp?v=13" alt="Сумма в долларах" data-en-alt="Amount in dollars" loading="lazy" data-en-src="frag-amount-en.webp?v=13"><img src="frag-net.webp?v=13" alt="Без документов до $1&nbsp;000" data-en-alt="No documents up to $1,000" loading="lazy" data-en-src="frag-net-en.webp?v=13"></div></div>
+          <div class="smed"><button type="button" class="card shot crop" aria-label="Открыть крупно: главная кабинета, веб" data-en-aria="Open full size: dashboard home, web"><img src="sol-home.webp?v=14" data-en-src="sol-home-en.webp?v=14" alt="Главная кабинета: капитал и действия" data-en-alt="Dashboard home: capital and actions" loading="lazy"><span class="zi" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4"/></svg></span></button></div>
         </div>
         <div class="sol2">
           <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Unclear whether the transfer has arrived">Непонятно, дошёл ли перевод</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Fixed rate and transfer tracking">Фиксированный курс и трек перевода</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Deposit confirmed">Зачисление подтверждено</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
           <p class="sdesc" data-en="The rate is locked for 30 minutes, and the address can be scanned from a QR code. Then the tracker shows where the transfer is, from the wallet to the account.">Курс фиксируется на 30 минут, адрес можно отсканировать по QR. Дальше трек показывает, где перевод: от кошелька до счёта.</p>
-          <div class="smed"><div class="card frg"><div class="col"><img src="frag-qr.webp?v=13" alt="QR и фиксированный курс" data-en-alt="QR and fixed rate" loading="lazy" data-en-src="frag-qr-en.webp?v=13"><img src="frag-track.webp?v=13" alt="Трек перевода" data-en-alt="Transfer tracking" loading="lazy" data-en-src="frag-track-en.webp?v=13"></div><img class="done" src="frag-done.webp?v=13" alt="Счёт пополнен" data-en-alt="Account funded" loading="lazy" data-en-src="frag-done-en.webp?v=13"></div></div>
+          <div class="smed"><div class="fp fp-mob" data-fp><div class="fp-track"><div class="fp-in"><div class="fp-fr" data-id="p1"><button type="button" class="fp-img" aria-label="Открыть крупно: QR, курс и адрес на телефоне" data-en-aria="Open full size: QR, rate and address on phone"><img src="m-pay.webp?v=14" data-en-src="m-pay-en.webp?v=14" alt="QR, курс держим 29:57, ждём перевод" data-en-alt="QR, rate locked for 29:57, waiting for the transfer" loading="lazy"><i class="fp-hot" data-to="p2::l57.14/1.02" style="left:4.07%;top:51.51%;width:44.91%;height:5.16%"></i></button></div><div class="fp-fr" data-id="p2"><button type="button" class="fp-img" aria-label="Открыть крупно: трек перевода на телефоне" data-en-aria="Open full size: transfer tracking on phone"><img src="m-track.webp?v=14" data-en-src="m-track-en.webp?v=14" alt="Трек перевода: подтверждаем в сети" data-en-alt="Transfer tracking: confirming on the network" loading="lazy"><i class="fp-hot" data-to="p3" style="left:4.07%;top:57.61%;width:91.86%;height:16.6%"></i></button></div><div class="fp-fr" data-id="p3"><button type="button" class="fp-img" aria-label="Открыть крупно: счёт пополнен на телефоне" data-en-aria="Open full size: account funded on phone"><img src="m-done.webp?v=14" data-en-src="m-done-en.webp?v=14" alt="Счёт пополнен на 500 $" data-en-alt="Account funded with $500" loading="lazy"></button></div></div></div></div></div>
         </div>
         <div class="sol2">
           <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Easy to fund the wrong account">Можно пополнить не тот счёт</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Account cards: asset, number and amount at once">Карточки счетов: актив, номер и сумма сразу</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Funding errors">Ошибки пополнения</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
@@ -383,7 +408,7 @@ v.load()})();
         <div class="sol2">
           <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Hunting for where to fund, then explaining to support which account it is">Приходится искать, где пополнить, и объяснять поддержке, о каком счёте речь</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Funding in one section, a request tied to an account">Финансирование в одном разделе, обращение привязано к счёту</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Status requests">Обращения из‑за статуса</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
           <p class="sdesc" data-en="As at Pepperstone, funding, withdrawal and transfer live in one section, so the client does not have to hunt for where to fund the account. A request is tied to an account and an amount, so support can answer a status question without follow-ups.">Как у Pepperstone, пополнение, вывод и перевод собраны в одном разделе, и клиенту не нужно искать, где пополнить счёт. Обращение привязано к счёту и сумме, поэтому вопрос о статусе поддержка решает без уточнений.</p>
-          <div class="smed"><button type="button" class="card shot" aria-label="Открыть крупно: финансирование, веб" data-en-aria="Open full size: Funding, web"><img src="funding.webp?v=13" data-en-src="funding-en.webp?v=13" alt="Финансирование, веб" data-en-alt="Funding, web" loading="lazy"><span class="zi" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4"/></svg></span></button></div>
+          <div class="smed"><div class="fp fp-web" data-fp><div class="fp-track"><div class="fp-in"><div class="fp-fr" data-id="f1"><button type="button" class="fp-img" aria-label="Открыть крупно: финансирование, веб" data-en-aria="Open full size: Funding, web"><img src="sol-funding.webp?v=14" data-en-src="sol-funding-en.webp?v=14" alt="Финансирование: пополнить, вывести, перевести" data-en-alt="Funding: deposit, withdraw, transfer" loading="lazy"><i class="fp-hot" data-to="f2::l80" style="left:1%;top:24.2%;width:18.7%;height:4.7%"></i></button></div><div class="fp-fr" data-id="f2"><button type="button" class="fp-img" aria-label="Открыть крупно: список обращений, веб" data-en-aria="Open full size: requests list, web"><img src="sol-claims.webp?v=14" data-en-src="sol-claims-en.webp?v=14" alt="Список обращений" data-en-alt="Requests list" loading="lazy"><i class="fp-hot" data-to="f3" style="left:24.2%;top:33.6%;width:72.5%;height:7.4%"></i></button></div><div class="fp-fr" data-id="f3"><button type="button" class="fp-img" aria-label="Открыть крупно: обращение № 20417, веб" data-en-aria="Open full size: request #20417, web"><img src="sol-claim.webp?v=14" data-en-src="sol-claim-en.webp?v=14" alt="Обращение № 20417: счёт, сумма и переписка" data-en-alt="Request #20417: account, amount and messages" loading="lazy"></button></div></div></div></div></div>
         </div>
       </section>
 
@@ -414,7 +439,50 @@ function drawTree(){const tree=document.getElementById('tree'),svg=document.getE
 const flows=document.querySelectorAll('.flow');
 function wires(){flows.forEach(f=>{const n=f.querySelectorAll('.nd'),w=f.querySelectorAll('.wire'),fr=f.getBoundingClientRect();[0,1].forEach(i=>{const a=n[i].getBoundingClientRect(),b=n[i+1].getBoundingClientRect();w[i].style.left=(a.right-fr.left)+'px';w[i].style.width=Math.max(0,b.left-a.right)+'px'})})}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){wires();e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});flows.forEach(f=>io.observe(f))}else flows.forEach(f=>f.classList.add('in'));
-function relayout(){drawTree();wires()}
+// solutions canvas: blue links from the pressed element to the next frame, like prototype links in Figma (ported from the Alif case)
+const fpNS='http://www.w3.org/2000/svg',fpBLUE='#0D99FF';
+function fpEl(n,a){const e=document.createElementNS(fpNS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
+function fpDraw(fp){
+ const tr=fp.querySelector('.fp-track'),box=tr.firstElementChild;let svg=box.querySelector(':scope>.fp-wire');
+ if(!svg){svg=fpEl('svg',{'class':'fp-wire','aria-hidden':'true'});box.appendChild(svg)}
+ svg.setAttribute('width',box.offsetWidth);svg.setAttribute('height',box.offsetHeight);svg.innerHTML='';
+ const B=box.getBoundingClientRect();
+ fp.querySelectorAll('.fp-hot[data-to]').forEach(h=>{
+  const H=h.getBoundingClientRect();if(!H.width)return;
+  h.dataset.to.split(' ').forEach(t=>{const [id,kind,pos]=t.split(':');const n=fp.querySelector('[data-id="'+id+'"] .fp-img');if(!n)return;
+   const N=n.getBoundingClientRect();if(!N.width)return;
+   const st={fill:'none',stroke:fpBLUE,'stroke-width':'1.5','stroke-linecap':'round','stroke-linejoin':'round'};
+   let x1,y1,x2,y2,d,ah;
+   x1=H.right-B.left;y1=H.top+H.height/2-B.top;x2=N.left-B.left-3;
+   if(pos&&pos[0]==='l'){ // gutter route (l<y %>/<step %>): a short step right, down a free gutter of the screen, then along it to the next frame, so the link never runs across other controls
+    const F=h.closest('.fp-img').getBoundingClientRect(),[yp,sp]=pos.slice(1).split('/').map(parseFloat),step=sp?F.width*sp/100:10,xa=x1+step,r=Math.min(step,10);y2=F.top-B.top+F.height*yp/100;
+    d=`M${x1} ${y1}L${xa-r} ${y1}Q${xa} ${y1},${xa} ${y1+r}L${xa} ${y2-r}Q${xa} ${y2},${xa+r} ${y2}L${x2} ${y2}`;
+   }else{
+    y2=pos==='t'?N.top-B.top+N.height*.17:Math.min(Math.max(y1,N.top-B.top+32),N.bottom-B.top-32);const dx=Math.max(28,(x2-x1)*.5);
+    d=`M${x1} ${y1}C${x1+dx} ${y1},${x2-dx} ${y2},${x2} ${y2}`;
+   }
+   ah=`M${x2-7} ${y2-4.5}L${x2} ${y2}L${x2-7} ${y2+4.5}`;
+   const p=fpEl('path',Object.assign({d},st));if(kind==='e')p.setAttribute('stroke-dasharray','4 5');svg.appendChild(p);
+   svg.appendChild(fpEl('circle',{cx:x1,cy:y1,r:'3.5',fill:fpBLUE}));
+   svg.appendChild(fpEl('path',Object.assign({d:ah},st)));
+  });
+ });
+}
+function fpEdge(fp){const t=fp.querySelector('.fp-track');fp.classList.toggle('fp-more',t.scrollWidth>t.clientWidth+2);fp.classList.toggle('fp-end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4)}
+function fpAll(){document.querySelectorAll('[data-fp]').forEach(f=>{fpDraw(f);fpEdge(f)})}
+document.querySelectorAll('[data-fp] img').forEach(i=>i.addEventListener('load',fpAll));
+addEventListener('load',fpAll);
+if('ResizeObserver' in window)document.querySelectorAll('[data-fp]').forEach(f=>new ResizeObserver(fpAll).observe(f));
+document.querySelectorAll('[data-fp] .fp-track').forEach(t=>{
+ t.addEventListener('scroll',()=>fpEdge(t.parentElement),{passive:true});
+ /* a mouse drags a long canvas sideways; the pointer is captured only after a real drag, so a plain click still opens the zoom */
+ let sx=0,sl=0,down=false,moved=false;
+ t.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType!=='mouse'||e.button!==0||t.scrollWidth<=t.clientWidth)return;down=true;sx=e.clientX;sl=t.scrollLeft});
+ t.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;t.classList.add('drag');try{t.setPointerCapture(e.pointerId)}catch(_){}}if(moved)t.scrollLeft=sl-dx});
+ const end=()=>{down=false;t.classList.remove('drag')};t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end);
+ t.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+});
+function relayout(){drawTree();wires();fpAll()}
 addEventListener('resize',relayout);
 // breakdown: closed content is inert, so it is skipped by keyboard and screen readers
 const isEn=()=>typeof lang==='function'&&lang()==='en';
@@ -427,7 +495,7 @@ document.addEventListener('langchange',()=>{setLbl(document.getElementById('deep
 // zoom: every screen opens full size; focus goes back to the screen on close
 (()=>{const dlg=document.createElement('dialog');dlg.className='zoom';dlg.innerHTML='<img alt="">';document.body.appendChild(dlg);
  let from=null;dlg.addEventListener('click',()=>dlg.close());dlg.addEventListener('close',()=>{from&&from.focus()});
- document.querySelectorAll('.ph,.shot,.art').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img'),z=dlg.querySelector('img');from=b;z.src=i.currentSrc||i.src;z.alt=i.alt;dlg.className='zoom '+(b.classList.contains('ph')?'phone':'web');dlg.showModal();dlg.scrollTop=0;dlg.scrollLeft=0}));
+ document.querySelectorAll('.ph,.shot,.art,.fp-img').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img'),z=dlg.querySelector('img');from=b;z.src=i.currentSrc||i.src;z.alt=i.alt;dlg.className='zoom '+(b.classList.contains('ph')||b.closest('.fp-mob')?'phone':'web');dlg.showModal();dlg.scrollTop=0;dlg.scrollLeft=0}));
 })();
 // cover video: play and pause for everyone; with reduced motion it waits on its poster until the visitor presses play
 (()=>{const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)'),MQ=window.matchMedia&&matchMedia('(max-width:760px), (pointer:coarse) and (max-height:520px)');
