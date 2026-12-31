@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style id="typo">p,li,figcaption,dd,blockquote{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}</style>
+<style id="typo">p,li,figcaption,dd,blockquote{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
+/* fix3: guide cat steps aside while the delivery lanes are on screen */
+.guide{transition:opacity .25s ease,transform .25s ease}.hide-guide .guide{opacity:0;transform:translateY(12px);pointer-events:none}
+</style>
 <title data-en="Alif partner dashboard · Madina Rashidova">Кабинет партнёра Alif · Мадина Рашидова</title>
 <link rel="icon" href="../../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,18 +24,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 :focus-visible{outline:1.5px solid var(--acc);outline-offset:3px;border-radius:8px}
 img,video{display:block;width:100%}
 .mono{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.n{font-variant-numeric:tabular-nums}
-
-.ruler{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:5px}
-.ruler i{display:block;width:16px;height:1px;background:#CDCDD2;transition:background .2s,width .2s}
-.ruler i:nth-child(6n+1){width:28px;background:#A3A3A9}
-.ruler i.on{background:var(--acc);width:28px}
 
 .page{position:relative;z-index:2;max-width:1120px;margin:0 auto;background:var(--page);min-height:100vh;padding:56px 120px 96px}
 .wrap{max-width:860px;margin:0 auto}
 
 .top{display:flex;align-items:center;gap:14px;margin-bottom:88px}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--acc)}
 .crumb{display:flex;gap:8px;align-items:center;color:var(--ink)}
 .crumb a{color:var(--mute)}
 .crumb a:hover{color:var(--ink)}
@@ -50,12 +46,11 @@ img,video{display:block;width:100%}
 section{margin-top:104px}
 h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .kick{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
-.kick .num{font:300 34px/1 Geist;color:#A4A4AA;letter-spacing:-.02em}
 .kick h2{margin:0}
 .lead{margin:0 0 28px;max-width:680px;color:var(--ink)}
 
 /* compare */
-.cmp{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;--x:50%}
+.cmp{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;--x:22%}
 .cmp .wfw{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .cmp .wfw img{height:100%;object-fit:cover;object-position:left top}
 .cmp .h{position:absolute;top:0;bottom:0;left:var(--x);width:0}
@@ -68,8 +63,6 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .web{padding:28px 28px 0}
 .web .cmp{border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
-.phone{padding:28px 48px 0;height:520px;overflow:hidden}
-.phone .cmp{border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 
 /* buttons */
 .more{display:flex;justify-content:center;gap:8px;margin-top:64px}
@@ -83,45 +76,6 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .deep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
 .open .deep{grid-template-rows:1fr}
 .deep>div{overflow:hidden}
-
-/* artifact: steps as dots */
-.dots{padding:28px 28px 24px;display:grid;gap:18px}
-.dline{display:grid;grid-template-columns:120px 1fr 160px;gap:16px;align-items:center}
-.dline b{font-weight:400}
-.dline .dd{display:flex;flex-wrap:wrap;gap:6px}
-.dline .dd i{width:14px;height:14px;border-radius:50%;background:#D6D6DB}
-.dline .dd i.v{background:var(--warm)}
-.dline .dd i.e{background:var(--acc)}
-.dline .cnt{text-align:right;color:var(--ink2)}
-.dline.eaj{padding-top:16px;border-top:1px solid var(--line)}
-.dline.eaj b{color:var(--acc)}
-.legend{display:flex;gap:18px;flex-wrap:wrap;padding:0 28px 22px}
-.legend span{display:inline-flex;align-items:center;gap:7px;color:var(--ink2);font-size:13px}
-.legend i{width:10px;height:10px;border-radius:50%}
-
-/* artifact: gradient bars (research ref) */
-.gbars{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:32px 28px 30px}
-.gb .sc{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-bottom:8px}
-.gb .bar{position:relative;display:flex;gap:4px;height:30px}
-.gb .bar i{border-radius:999px}
-.gb .bar .f{background:linear-gradient(90deg,#BDBDC2,#141416)}
-.gb .bar .r{background:#E8E8EB;flex:1}
-.gb .bar:after{content:"";position:absolute;top:-9px;left:var(--m);border:5px solid transparent;border-top:6px solid #7A7A80;transform:translateX(-5px)}
-.gb .big{font:300 56px/1 Geist;letter-spacing:-.04em;margin:22px 0 8px}
-.gb .big span{color:var(--mute);font-size:24px;letter-spacing:-.01em}
-.gb p{margin:0;color:var(--ink2);font-size:13.5px;line-height:1.45}
-.gb.warm .bar .f{background:linear-gradient(90deg,#F6C998,#E58A3A)}
-
-/* artifact: segments arcs (radial ref) */
-.arcs{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;padding:28px}
-.arcs svg{width:100%;height:auto;display:block}
-.seglist{display:grid;gap:12px}
-.seglist div{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
-.seglist .bd{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1.5px solid #D6D6DB;color:var(--ink2)}
-.seglist .bd.m{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
-.seglist small{color:var(--mute);font-size:12.5px;display:block}
-.pl{height:24px;padding:0 9px;border-radius:7px;font-size:12px;display:inline-flex;align-items:center;white-space:nowrap;background:#F0F0F2;color:var(--ink2)}
-.pl.m{background:var(--acc-soft);color:var(--ink)}
 
 
 
@@ -137,78 +91,18 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .pill.root{background:var(--ink);color:#fff;box-shadow:none;height:40px;padding:0 18px;font-size:14px}
 .pill.l2{background:#E8E8EB;box-shadow:none}
 .pill.l2.main{background:var(--acc);color:#fff}
-.rgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:stretch}
-@media (min-width:761px){
-.rgrid .dline{grid-template-columns:118px 1fr;row-gap:2px;column-gap:12px}
-.rgrid .dline b{grid-row:1;grid-column:1}
-.rgrid .dline .cnt{grid-row:2;grid-column:1;text-align:left;font-size:13px;color:var(--mute)}
-.rgrid .dline .dd{grid-row:1 / 3;grid-column:2;gap:3px}
-.rgrid .dline .dd i{width:9px;height:9px}
-}
-.rs{padding:22px 24px}
-.rs .mono{display:block;margin-bottom:10px}
-.rrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.rs .rrow:nth-of-type(n){}
-.rrow.n{grid-template-columns:1fr 60px 80px}
-.rrow.head{color:var(--mute);font-size:12.5px}
-.rrow.n span:nth-child(n+2){text-align:right}
-.out{margin:14px 0 0;color:var(--ink2);font-size:14px}
-.deps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px;margin:0 0 40px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-.deps img{width:100%;display:block;border-radius:22px}
-@media (max-width:700px){.deps{grid-template-columns:repeat(2,1fr);padding:14px;gap:10px}}
-.bento.dep3{margin-top:16px}
-.bento.dep2{grid-template-columns:1fr 1fr;margin:12px 0 40px}
-.bv.frag{background:#F0F0F2;padding:12px;height:240px}
-.bento.dep2 .bc,.bento.dep3 .bc{padding:12px}
-.bv.frag img{max-width:100%;max-height:100%;width:auto;height:auto}
 .bento.sumb{grid-template-columns:1fr 1fr;margin-top:24px}
 .sumb .bc{padding:20px 20px 22px}
 .sumb .mono{display:block;margin:0 0 8px}
 .bento.sumb .bc p{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
-.sumgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:24px}
-.sum{border-radius:16px;padding:24px;background:var(--card);border:1px solid var(--line)}
-.sum .mono{display:block;margin-bottom:10px}
-.sum.dark{background:#141416;border-color:#141416;color:#fff;display:flex;flex-direction:column}
-.sum.dark .foot{margin-top:auto;padding-top:24px;font-size:14px;color:#C9CBD1;line-height:1.5}
-.sum.dark .mono{color:#9A9CA3}
-.sum h3{margin:0 0 20px;font:500 22px/1.25 Geist;letter-spacing:-.01em}
-.mods{display:flex;flex-wrap:wrap;gap:8px}
-.mods span{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px}
-.mods svg{width:18px;height:18px;color:#8FB0FF}
-.mets{display:grid;gap:8px}
-.mets div{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
-.mets small{display:block;font-size:12px;color:var(--mute)}
-.mets b{display:block;font-weight:500;font-size:16px;margin-top:2px;color:var(--acc)}
-.sum .v2{margin:14px 2px 0;font-size:14px;color:var(--ink2)}
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px;margin-top:20px;border-radius:20px;background:#F0F0F2}
 .bc{background:#fff;border-radius:14px;padding:12px 12px 20px;box-shadow:0 1px 2px rgba(20,22,26,.04)}
 .bc h3{margin:18px 8px 6px;font:500 15px/1.3 Geist;color:var(--ink)}
 .bc p{margin:0 8px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
-.bv{height:200px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#fff 0 30%,transparent 31%),repeating-radial-gradient(circle at 50% 50%,#F5F5F6 0 1px,#F5F5F6 1px 14px)}
-.bv.art{background:#F0F0F2;overflow:hidden;align-items:flex-start;padding-top:18px}
-.bv.art img{width:88%;height:auto;max-height:none;border-radius:8px;box-shadow:0 10px 24px -12px rgba(20,22,26,.3),0 0 0 1px #E8E8EB;background:#fff}
-.bc .bsrc{margin:10px 8px 0;font-size:11.5px;color:var(--mute)}
 .mini{background:#fff;border-radius:12px;box-shadow:0 8px 24px -10px rgba(20,22,26,.22),0 0 0 1px #E7E7EA;padding:12px;font-size:12px}
-.mdep{width:214px;display:grid;gap:9px}
-.mrow{display:flex;gap:8px;align-items:center}.mrow b{display:block;font-weight:500;font-size:12px}.mrow small{color:var(--mute);font-size:10.5px}
-.mc{width:24px;height:24px;border-radius:50%;flex:none}.mc.trx{background:#EF0027}
-.mchip{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;justify-self:start;height:22px;padding:0 8px;border-radius:7px;background:#FDF1E7;color:#B4611C;font-size:10.5px;font-weight:500}
-.mchip svg{width:12px;height:12px}
-.mbtn{height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:500;background:var(--acc);color:#fff}
-.mbtn.off{background:#E7E7EA;color:#A3A6AD}
-.mlim{width:210px;padding:14px 14px 12px}
-.mlab,.mlab2{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mute)}
-.mlab span:last-child{font-weight:500;color:var(--ink)}
-.mtrack{position:relative;display:flex;gap:3px;height:8px;margin:8px 0}
-.mtrack i{display:block;height:8px;border-radius:4px}
-.mtrack .ok{flex:1;background:var(--acc)}
-.mtrack .need{flex:.55;background:repeating-linear-gradient(135deg,#E8E8EB 0 4px,#F5F5F6 4px 8px)}
-.mtrack .mk{position:absolute;left:64.5%;top:-4px;width:3px;height:16px;border-radius:2px;background:var(--ink)}
-.mlab2 .b{color:var(--acc);font-weight:500}
 .mflow{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 16px}
 .mp{height:24px;padding:0 10px;border-radius:7px;background:#F0F0F2;display:flex;align-items:center;font-size:11px;font-weight:500;color:var(--ink2);white-space:nowrap}
 .mp.on{background:var(--acc);color:#fff}
-.rgrid.rg2{grid-template-columns:1fr 1fr}
 .st3{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .st3 span{height:40px;padding:0 16px;border-radius:12px;background:#F0F0F2;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
 .st3 b{font:500 20px/1 Geist;letter-spacing:-.02em;color:var(--ink)}
@@ -221,7 +115,6 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .sol2{margin-top:40px}
 .sdesc{margin:12px 0 0;max-width:680px;font-size:15px;line-height:1.55;color:var(--ink)}
 .smed{margin-top:14px}
-.smed .deps{margin:0}
 .sol2 h3{margin:0 0 8px;font:500 17px/1.3 Geist;letter-spacing:-.01em;color:var(--ink)}
 .flow{position:relative;display:flex;align-items:stretch;gap:28px;padding:0}
 .nd{position:relative;z-index:1;flex:1;min-width:0;background:#F0F0F2;border-radius:12px;padding:10px 14px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
@@ -235,155 +128,34 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .flow.in .n2{transition-delay:.75s}.flow.in .n3{transition-delay:1.5s}
 .flow.in .w1{transition-delay:.35s}.flow.in .w2{transition-delay:1.1s}
 @media (prefers-reduced-motion:reduce){.nd,.wire{transition:none;opacity:1;transform:none}}
-
-.rsx{padding:22px 24px 10px}
-.rsx-st{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.rsx-st span{height:34px;padding:0 14px;border-radius:999px;background:#F0F0F2;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2)}
-.rsx-st b{font:600 16px/1 Geist;color:var(--ink)}
-.rsx-h,.rsx-r{display:grid;grid-template-columns:170px 1fr 1fr;gap:20px;align-items:start}
-.rsx-h{padding:0 0 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.rsx-r{padding:14px 0;border-top:1px solid var(--line)}
-.rsx-r .who{justify-self:start;height:26px;padding:0 10px;border-radius:999px;background:#F0F0F2;font-size:12.5px;font-weight:500;color:var(--ink2);display:inline-flex;align-items:center;white-space:nowrap}
-.rsx-r p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink);text-wrap:pretty}
-.rsx-r p.cost{color:var(--ink2)}
-.chain{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center;margin:0 0 16px}
-.ck{padding:2px 0;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
-.ck .mono{display:block;margin-bottom:4px}
-.ck p{margin:0;font-size:14px;line-height:1.45;color:var(--ink);text-wrap:pretty}
-.ck-p p{color:#9A4E12}
-.ck-m p{color:#0B7A47}
-.cl{height:1.5px;background:var(--line);position:relative;overflow:hidden;margin:0 8px}
-.cl:after{content:"";position:absolute;inset:0;background:#B5B8BE;transform:scaleX(0);transform-origin:left;transition:transform .6s ease}
-.chain.in .ck{opacity:1;transform:none}
-.chain.in .ck:nth-of-type(2){transition-delay:.45s}
-.chain.in .ck:nth-of-type(3){transition-delay:.9s}
-.chain.in .cl:after{transform:scaleX(1)}
-.chain.in .cl:nth-of-type(1):after{transition-delay:.25s}
-.chain.in .cl:nth-of-type(2):after{transition-delay:.7s}
-.fr1{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:36px 24px;border-radius:20px;background:#F0F0F2}
-.fr1 img{max-width:100%;height:auto;border-radius:12px;box-shadow:0 14px 30px -18px rgba(20,22,26,.3)}
-.bento.dep1{grid-template-columns:1fr;margin:0}
-.bento.dep2{grid-template-columns:1fr 1fr;margin:0}
-.bv.frag{background:#F0F0F2;padding:16px;height:240px}
-.bv.frag.tall{height:420px}
-.bv.frag img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 12px 28px -16px rgba(20,22,26,.25)}
-@media (prefers-reduced-motion:reduce){.ck,.cl:after{transition:none;opacity:1;transform:none}}
-
-.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 12px}
-.stat3 div{background:#F0F0F2;border-radius:16px;padding:20px 22px}
-.stat3 b{display:block;font:600 44px/1 Geist;letter-spacing:-.03em;color:var(--ink)}
-.stat3 span{display:block;margin-top:8px;font-size:14px;color:var(--ink2)}
-.insg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.insg .ins{grid-column:span 2}.insg .ins:nth-child(n+4){grid-column:span 3}
-.ins{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
-.ins .who{align-self:flex-start;height:26px;padding:0 10px;border-radius:999px;background:#F0F0F2;font-size:12px;font-weight:500;color:var(--ink2);display:inline-flex;align-items:center}
-.ins p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
-.ins p.cost{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
-.meta2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
-.meta2>div{background:#F0F0F2;border-radius:12px;padding:12px 16px}
-.meta2 .mono{display:block;margin-bottom:4px}
-.meta2 p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
-
-.sol{margin-top:40px}
-.sol h3{margin:0 0 12px;font:500 17px/1.3 Geist;color:var(--ink)}
-.fsr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px;margin-bottom:16px;border-radius:20px;background:#F0F0F2}
-.fs{background:#fff;border-radius:14px;padding:16px 18px 18px;box-shadow:0 1px 2px rgba(20,22,26,.04)}
-.fs .mono{display:block;margin-bottom:8px}
-.fs p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
-.sol .deps{margin-bottom:0}
-.rtab{max-height:560px;margin-top:4px}
-.rtab img{width:100%;display:block}
-.rtab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(255,255,255,0),#fff)}
-.rtab-open{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;display:inline-flex;align-items:center;font-size:14px;font-weight:500;text-decoration:none}
-.bento.chk .bc{padding:18px 20px 20px}
-.bento.chk .bc .mono{display:block;margin-bottom:8px}
-.bento.chk .bc p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
-
-.pflow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:28px;margin-top:4px}
-.ps{height:36px;padding:0 14px;border-radius:999px;background:#F0F0F2;display:inline-flex;align-items:center;font-size:14px;color:var(--ink);white-space:nowrap}
-.ps.bank{background:#FDF1E7;color:#9A4E12}
-.par{color:#B5B8BE;font-size:16px}
 .hyp{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;padding:28px}
 .hyp p{margin:0;font-size:15px;line-height:1.6}
 .hyp .mini{justify-self:center}
 .ma{font-size:10px;color:#B5B8BE;line-height:1}
-.ph{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0;background:none;border:0;overflow:visible}
-.ph>div{padding:22px 24px;border-radius:14px}
-.ph .pr{background:#FDF1E7}
-.ph .hy{background:#E9F6EE}
-.ph .pr .mono{color:#B4611C}
-.ph .hy .mono{color:#1F7A47}
-.limit{display:flex;gap:14px;align-items:flex-start;margin:24px 0 16px;padding:18px 20px;border-radius:14px;background:var(--acc-soft);color:var(--ink2)}
-.limit .li{flex:none;width:22px;height:22px;margin-top:1px;color:var(--acc)}
-.limit b{display:block;font-weight:500;font-size:14px;margin-bottom:2px;color:var(--acc)}
-.limit p{margin:0;font-size:15px;line-height:1.55;color:#22324F}
-
-.ph .mono{display:block;margin-bottom:10px}
-.ph p{margin:0;font-size:16px;line-height:1.55}
-.src{margin:0;padding:0 28px 22px;color:var(--mute);font-size:13px}
-.dots .mono{display:block;margin-bottom:2px}
 .opening{margin:64px 0 72px;max-width:680px}
 .shot{padding:24px 24px 0}
 .shot img{border-radius:8px 8px 0 0;box-shadow:0 0 0 1px var(--line)}
-.shotm{padding:24px 40px 0;height:420px;overflow:hidden}
-.shotm img{border-radius:20px 20px 0 0;box-shadow:0 0 0 1px var(--line)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.fx{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.fx .card{padding:22px}
-.fx h3{margin:0 0 10px;font:500 15px/1.3 Geist}
-.fx ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink2);font-size:14px;line-height:1.55}
-.fx li{display:grid;grid-template-columns:8px 1fr;gap:10px}
-.fx li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink2);margin-top:8.5px}
 
-
-.nimg{display:block;padding:24px 24px 0}
-.nimg img{border-radius:10px 10px 0 0;box-shadow:0 0 0 1px var(--line)}
-.nextcase{margin:0}
-.page.nextpage{margin-top:56px;min-height:auto;padding-top:64px;padding-bottom:72px}
-.next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:112px;padding:22px 24px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:background .25s}
-.next:hover{background:#F0F0F2}
-.next b{display:block;font:400 22px/1.2 Geist;letter-spacing:-.01em;margin-top:2px}
-.next .ic{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.next:hover .ic{transform:translateX(4px)}
-
-@media (max-width:980px){.page{padding:40px 24px 80px}.ruler{display:none}}
+@media (max-width:980px){.page{padding:40px 24px 80px}}
 @media (max-width:760px){
-  .grid2,.two,.fx,.arcs,.ph,.rgrid,.rgrid.rg2,.bento,.hyp,.fsr,.insg,.meta2,.bento.dep2{grid-template-columns:1fr}
+  .grid2,.bento,.hyp{grid-template-columns:1fr}
   .ig{grid-template-columns:1fr}.ic,.ic.w3{grid-column:auto}.flow{flex-direction:column;gap:12px}.wire{display:none}
-  .rsx-h{display:none}.rsx-r{grid-template-columns:1fr;gap:6px}
-  .chain{grid-template-columns:1fr;gap:10px}.cl{display:none}
-  .insg .ins,.insg .ins:nth-child(n+4){grid-column:auto}
-  .stat3 b{font-size:34px}.stat3 div{padding:16px}
-  .pflow{flex-direction:column;align-items:flex-start}.par{transform:rotate(90deg);margin-left:14px}
-  .bento.dep2,.bento.dep3,.sumgrid,.bento.sumb{grid-template-columns:1fr}
+  .bento.sumb{grid-template-columns:1fr}
   .grid2[style]{grid-template-columns:1fr!important}
-
-  .gbars{grid-template-columns:1fr 1fr;gap:28px 20px}
   .facts{grid-template-columns:1fr;gap:12px}
   .top{margin-bottom:56px}
   .web{padding:14px 14px 0}
-  .phone{padding:20px 28px 0;height:480px}
-  .dline{grid-template-columns:1fr auto;gap:8px}
-  .dline .dd{grid-column:1 / -1;grid-row:2}
-  .dline .dd i{width:11px;height:11px}
   .ia,.grp{grid-template-columns:1fr;gap:12px}
   .ia svg.lines{display:none}
   .ia-groups{gap:20px}
   .kids{padding-left:16px;border-left:1px solid #DDDDE1}
   .treebox{padding:24px 18px}
   .pill{white-space:normal;height:auto;min-height:34px;padding:7px 14px}
-  .gb .big{font-size:44px}
   section{margin-top:80px}
-  .quote{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.deep{transition:none}}
 </style>
-<style id="fitvh">@media (min-width:761px){.phone{max-height:calc(100svh - 150px)}}</style>
 <style id="fp-css">
-.web img.res{width:100%;display:block;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px var(--line)}
-.x-rsum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 56px}
-.rsum p{margin:0;padding:22px 22px 24px;border-radius:14px;background:var(--card);font-size:17px;line-height:1.45;color:var(--ink)}
-.rsum b{display:block;font-size:28px;line-height:1.1;font-weight:500;letter-spacing:-.02em;margin:0 0 10px}
 .fp{position:relative;border-radius:14px;background:#F0F0F2 radial-gradient(#D4D4D9 1px,transparent 1.2px) 0 0/18px 18px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin-top:24px}
 .fp.more:after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:linear-gradient(90deg,rgba(240,240,242,0),#F0F0F2 85%);pointer-events:none;border-radius:0 14px 14px 0;transition:opacity .2s}.fp.end:after{opacity:0}
 .fp-track{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#C9C9CE transparent;cursor:grab;-webkit-overflow-scrolling:touch}
@@ -391,50 +163,22 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .fp-in{position:relative;display:flex;gap:72px;padding:52px 48px 44px;width:max-content;margin:0 auto}
 .fp-fr{flex:none}
 .fp-lb{display:flex;align-items:center;gap:6px;height:20px;margin:0 0 8px;font-size:12px;line-height:1;color:#6B6B72;white-space:nowrap}
-.fp-start{display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 6px;border-radius:4px;background:#0D99FF;color:#fff;font-size:11px;font-weight:500}
-.fp-start:before{content:"";width:0;height:0;border-left:5px solid #fff;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
 .fp-img{position:relative}
 .fp-img img{width:100%;display:block;-webkit-user-drag:none;user-select:none}
 .fp-web .fp-fr{width:min(600px,72vw)}
 .fp-web .fp-img img{border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -12px rgba(0,0,0,.18)}
 .fp-mob .fp-img img{border-radius:14%/6.5%;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 28px -14px rgba(0,0,0,.22)}
-.fp-lanes{position:relative;display:flex;flex-direction:column;gap:16px;padding:28px 32px 32px;width:max-content;margin:0 auto}
-.fp-lane{border-radius:12px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(20,20,22,.06);padding:16px 24px 24px}
-.fp-lt{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 14px}
 .fp-row{display:flex;gap:56px}
 .fp-cell{flex:none;width:176px}
 .fp-cell .fp-fr{width:100%}
 .fp-hot{position:absolute;border:1.5px solid #0D99FF;border-radius:7px;background:rgba(13,153,255,.08)}
 .fp-mob .fp-hot{border-radius:999px}.fp-mob .fp-hot.card{border-radius:12px}
 .fp-wire{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-@media (max-width:760px){.fp-in{gap:40px;padding:40px 20px 24px}.fp-web .fp-fr{width:78vw}.fp-cell{width:150px}.fp-row{gap:40px}.fp-lanes{padding:20px 16px 20px}.fp-lane{padding:14px 16px 18px}.x-rsum{grid-template-columns:1fr;margin-bottom:40px}}
+@media (max-width:760px){.fp-in{gap:40px;padding:40px 20px 24px}.fp-web .fp-fr{width:78vw}.fp-cell{width:150px}.fp-row{gap:40px}}
 
 .res3{display:grid;grid-template-columns:1fr 1.55fr;column-gap:48px;row-gap:28px;margin:0 0 80px}
 .res3 h2{margin:0}
-.res3-lead{margin:0;font-size:17px;line-height:1.5;color:var(--ink);max-width:640px}
-.res3-rows{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid var(--line);padding-top:20px}
-.res3-rows p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
-.proto{margin-top:4px}
-.pt-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px}
-.pt-tabs{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--acc-soft)}
-.pt-tab{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:999px;font-size:13px;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
-.pt-tab .pt-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(20,20,22,.06);font-size:11px;font-variant-numeric:tabular-nums}
-.pt-tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.pt-tab.on .pt-n{background:var(--ink);color:#fff}
-.pt-reset{font-size:13px;color:var(--mute);cursor:pointer;padding:6px 2px}
-.pt-reset:hover{color:var(--ink)}
-.pt-stage{display:grid;justify-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:28px;overflow:hidden}
-.pt-s{grid-area:1/1;width:100%;max-width:calc((100svh - 250px)*1.734);position:relative;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s;align-self:center}
-.pt-s.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}
-.pt-s img{width:100%;display:block;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
-.pt-hot{position:absolute;border-radius:8px;cursor:pointer;background:transparent;border:0;transition:box-shadow .15s}.pt-hot:hover{box-shadow:0 0 0 2px #0D99FF}
-.pt-hot:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@keyframes ptp{0%{box-shadow:0 0 0 2px #0D99FF,0 0 0 0 rgba(13,153,255,.35)}70%{box-shadow:0 0 0 2px #0D99FF,0 0 0 10px rgba(13,153,255,0)}100%{box-shadow:0 0 0 2px #0D99FF,0 0 0 0 rgba(13,153,255,0)}}
-@media (prefers-reduced-motion:reduce){.pt-s,.pt-s.on{transition:none;transform:none}.pt-hot{animation:none}}
 .fp-mob .fp-track{overflow:visible;cursor:default}
-.fp-lanes{width:auto;padding:20px;gap:12px}
-.fp-lane{display:grid;grid-template-columns:64px 1fr;align-items:start;padding:14px 16px 16px}
-.fp-lt{margin:34px 0 0;font-size:13px}
 .fp-row{gap:22px;justify-content:flex-start}
 .fp-cell{flex:1 1 0;min-width:0;width:auto;max-width:min(176px,calc((100svh - 228px)/4.34))}
 .fp-mob .fp-img{cursor:zoom-in}
@@ -442,61 +186,39 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .fp-zoom::backdrop{background:rgba(20,20,22,.55)}
 .fp-zoom img{display:block;height:min(86vh,760px);width:auto;border-radius:36px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 @media (max-width:760px){
- .res3{grid-template-columns:1fr;row-gap:16px;margin-bottom:72px}.res3-rows{grid-template-columns:1fr;gap:18px}
- .pt-bar{flex-wrap:wrap}.pt-tabs{overflow-x:auto;max-width:100%}.pt-tab{white-space:nowrap}.pt-stage{padding:14px}.pt-s{max-width:none}
- .fp-mob .fp-track{overflow-x:auto}.fp-lanes{width:max-content}.fp-lane{grid-template-columns:1fr}.fp-lt{margin:0 0 10px}.fp-cell{flex:none;width:140px;max-width:none}
+ .res3{grid-template-columns:1fr;row-gap:16px;margin-bottom:72px}
+ .fp-mob .fp-track{overflow-x:auto}.fp-cell{flex:none;width:140px;max-width:none}
 }
-.pt-reset.off{visibility:hidden}
 .fp-mob .fp-img{transition:transform .2s ease}.fp-mob .fp-img:hover{transform:translateY(-2px)}.fp-mob .fp-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .fp-zoom img{max-width:92vw;object-fit:contain}
-@media (max-width:760px){.pt-tab:not(.on) .pt-l{display:none}.pt-tab:not(.on){padding:0 6px}.pt-tabs{overflow:visible}.pt-s{cursor:pointer}.fp-zoom img{height:auto;width:88vw;border-radius:28px}}
+@media (max-width:760px){.fp-zoom img{height:auto;width:88vw;border-radius:28px}}
 
-.res3{grid-template-columns:1fr}.res3-rows{grid-template-columns:1fr 1fr;gap:48px}.res3-rows p{font-size:17px;line-height:1.5;max-width:520px}
-.shots{margin-top:16px}.shot{margin:0;padding:20px 20px 0}.shot img{width:100%;display:block;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px var(--line)}
+.res3{grid-template-columns:1fr}.shot{margin:0;padding:20px 20px 0}.shot img{width:100%;display:block;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px var(--line)}
 .shot figcaption{margin:0 -20px;padding:14px 20px 16px;border-top:1px solid var(--line);background:var(--page);font-size:14px;line-height:1.45;color:var(--ink)}
-.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid var(--line);padding-top:20px}
-.steps3 b{display:block;margin:8px 0 6px;font-weight:500;font-size:16px}.steps3 p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .lanes2{display:flex;flex-direction:column;gap:16px}.lanes2 .fp{margin-top:0}
 .fp-sec{padding:22px 28px 30px}
 .fp-seclb{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:7px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,22,.08);font-size:12px;font-weight:500;color:var(--ink2);margin:0 0 18px}
-.lanes2 .fp-row{gap:40px}
-.lanes2 .fp-cell{flex:none;width:min(186px,calc((100% - 160px)/5));max-width:none}
-@media (max-width:760px){.res3-rows{grid-template-columns:1fr;gap:18px}.steps3{grid-template-columns:1fr;gap:20px}.fp-sec{padding:18px 16px 22px;width:max-content}.lanes2 .fp-row{gap:28px}.lanes2 .fp-cell{width:150px}.shot{padding:12px 12px 0}.shot figcaption{margin:0 -12px;padding:12px}}
-.shots{align-items:stretch}.shot{display:flex;flex-direction:column}.shot figcaption{margin-top:auto}
+/* both lanes share one 7-column grid: the courier lane has 7 screens, the partner lane 5 at the same scale */
+.lanes2{--lcols:7;--lgap:24px}
+.lanes2 .fp-row{gap:var(--lgap)}
+.lanes2 .fp-cell{flex:none;width:calc((100% - (var(--lcols) - 1)*var(--lgap))/var(--lcols));max-width:186px}
+/* under 1000 px seven phones would get too small: the lanes scroll sideways with the edge fade, like on phones */
+@media (max-width:999px){.lanes2 .fp-track{overflow-x:auto;overflow-y:hidden}.lanes2 .fp-sec{width:max-content}.lanes2 .fp-cell{width:132px}}
+@media (max-width:760px){.fp-sec{padding:18px 16px 22px;width:max-content}.lanes2 .fp-row{gap:28px}.lanes2 .fp-cell{width:150px}.shot{padding:12px 12px 0}.shot figcaption{margin:0 -12px;padding:12px}}.shot{display:flex;flex-direction:column}.shot figcaption{margin-top:auto}
 .fp-mob .fp-hot.card{border-width:2px;border-radius:14px;background:rgba(13,153,255,.06)}
-.shots3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .shot img{cursor:zoom-in}
 .fpw3 .fp-in{width:auto;gap:44px;padding:40px 36px 36px}.fpw3 .fp-fr{flex:1 1 0;min-width:0;width:auto}
 .lanes2{margin-top:16px}
 .chatpair{display:grid;grid-template-columns:1fr minmax(180px,22%);gap:24px;align-items:center}
-.chatpair .mph{width:100%;display:block;border-radius:14%/6.5%;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 28px -14px rgba(0,0,0,.22);cursor:zoom-in}
 .fp-zoom.web img{height:auto;width:min(92vw,1500px);border-radius:14px}
-@media (max-width:760px){.shots3{grid-template-columns:1fr}.fpw3 .fp-in{width:max-content;gap:32px;padding:32px 20px 24px}.fpw3 .fp-fr{flex:none;width:78vw}.chatpair{grid-template-columns:1fr;justify-items:center}.chatpair .mph{width:62vw}}
+@media (max-width:760px){.fpw3 .fp-in{width:max-content;gap:32px;padding:32px 20px 24px}.fpw3 .fp-fr{flex:none;width:78vw}.chatpair{grid-template-columns:1fr;justify-items:center}}
 .fp-web .fp-hot{border-width:3px;border-radius:12px;background:rgba(13,153,255,.12);box-shadow:0 0 0 6px rgba(13,153,255,.18)}
 .card.chatpair{display:grid;grid-template-columns:1fr 24%;gap:28px;align-items:center;padding:28px}
 .chatpair .cweb{width:100%;display:block;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06);cursor:zoom-in}
-.chatpair .mph{width:100%}
-@media (max-width:760px){.card.chatpair{grid-template-columns:1fr;padding:12px;justify-items:center}.chatpair .mph{width:62%}}
-.hcheck{margin-top:20px;padding:28px;border-radius:20px;background:var(--card,#f5f5f5)}
-.hcheck>p{margin:10px 0 0;max-width:62ch}
-.hc2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.hc2>div{background:#fff;border-radius:14px;padding:18px 20px}
-.hc2 p{margin:8px 0 0}
-@media (max-width:760px){.hcheck{padding:18px}.hc2{grid-template-columns:1fr}}
+@media (max-width:760px){.card.chatpair{grid-template-columns:1fr;padding:12px;justify-items:center}}
 .fp .fp-hot,.fp-mob .fp-hot,.fp-mob .fp-hot.card,.fp-web .fp-hot{border:0!important;background:none!important;box-shadow:none!important}
 .card.chatpair{display:block;padding:28px}
-.chatpair .mrow{display:grid;grid-template-columns:repeat(3,minmax(0,230px));justify-content:center;gap:36px;margin-top:32px}
-.chatpair .mrow .mph{width:100%}
-@media (max-width:760px){.card.chatpair{padding:12px}.chatpair .mrow{grid-template-columns:repeat(3,72vw);justify-content:start;overflow-x:auto;gap:16px;margin-top:16px;padding-bottom:6px}.chatpair .mrow .mph{width:100%}}
-
-.res4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.r4{background:var(--card,#f4f4f5);border-radius:20px;padding:22px 22px 24px;display:flex;flex-direction:column;min-height:200px}
-.r4 b{display:block;font-weight:500;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:auto 0 10px;padding-top:28px;color:var(--ink)}
-.r4 p{margin:0;font-size:15px;line-height:1.45;color:var(--ink);max-width:28ch}
-.r4.dk{background:#111;color:#fff}.r4.dk b,.r4.dk p{color:#fff}.r4.dk .mono{color:rgba(255,255,255,.6)}
-.r4.dk b{font-size:56px}
-@media (max-width:1100px){.res4{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.res4{grid-template-columns:1fr}.r4{min-height:0}.r4 b{padding-top:18px}}
+@media (max-width:760px){.card.chatpair{padding:12px}}
 
 .res2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .r2{background:var(--card,#f4f4f5);border-radius:20px;padding:22px 24px 24px}
@@ -510,14 +232,49 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 .r2 ul{gap:8px}
 @media (max-width:760px){.r2 li{font-size:15px}}
 .cmp .tl,.cmp .tr{top:auto;bottom:12px}
-.res3 .r2lead{grid-column:1/-1;margin:-20px 0 0}
-
-.film.reel{aspect-ratio:auto;background:none;box-shadow:none;border:0;display:flex;justify-content:center}
-.film.reel video{width:auto;height:min(82vh,780px);aspect-ratio:9/16;object-fit:cover;border-radius:28px;background:#F2F3F5}
-@media (max-width:600px){.film.reel video{width:100%;height:auto}}
 
 .film.web{aspect-ratio:16/10;background:#08080A;border-radius:24px;overflow:hidden}
 .film.web video{object-fit:cover}
+
+/* fix2 30.12: lane labels wrap when cells get narrow */
+@media (min-width:1000px) and (max-width:1199px){.lanes2 .fp-lb{height:32px;align-items:flex-end;white-space:normal;line-height:1.25}}
+/* fix2: reading measure about 65 to 70 characters (RU glyphs are wider than EN) */
+.wrap .intro p,.wrap .opening,.wrap .lead,.wrap .sdesc{max-width:35em}
+:lang(en) .wrap .intro p,:lang(en) .wrap .opening,:lang(en) .wrap .lead,:lang(en) .wrap .sdesc{max-width:29em}
+/* fix2: expected effect note in the impact block */
+.r2note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+/* fix2: open a compare slider full size */
+.cmp-zoom{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px var(--line),0 6px 16px -8px rgba(0,0,0,.3);display:grid;place-items:center;color:var(--ink);cursor:zoom-in;transition:transform .2s ease}
+.cmp-zoom:hover{transform:scale(1.06)}
+.cmp-zoom:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.cmp-zoom{transition:none}.cmp-zoom:hover{transform:none}}
+/* fix2: on phones a zoomed web screen is taller than the viewport is wide, so it pans sideways */
+@media (max-width:760px){
+ .fp-zoom.web{width:100vw;height:100svh;max-width:100vw;max-height:100svh;margin:0;overflow:auto;overscroll-behavior:contain}
+ .fp-zoom.web img{width:auto;max-width:none;height:min(86svh,720px);margin:7svh 16px;border-radius:12px}
+}
+/* fix2: cover video, mobile cut and reduced-motion play button */
+@media (max-width:760px){.film.web{aspect-ratio:auto}.film.web video{height:auto}}
+.vplay{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 28px -10px rgba(0,0,0,.5)}
+.vplay[hidden]{display:none}
+.vplay .i-pause{display:none}
+.film.is-playing .vplay{left:auto;top:auto;right:16px;bottom:16px;transform:none;width:40px;height:40px}
+.film.is-playing .vplay .i-play{display:none}.film.is-playing .vplay .i-pause{display:block}
+.vplay:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* fix2: headings keep a sans fallback while Geist loads (the shorthand had none, EN flashed in serif) */
+.page h1,.page h2,.page h3{font-family:Geist,"Inter",system-ui,sans-serif}
+
+/* fix3: 5 screens per row on desktop, like the partner lane; the courier lane (7) scrolls with a fade at the edge */
+@media (min-width:1000px){.lanes2{container-type:inline-size;--lcols:5}.lanes2 .fp-track{overflow-x:auto;overflow-y:hidden;cursor:grab;justify-content:flex-start}.lanes2 .fp-sec{width:max-content}.lanes2 .fp-cell{width:calc((100cqw - 58px - 4*var(--lgap))/5);max-width:none}.lanes2 .fp-track.more{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+
+/* fix3: play/pause visible for everyone, dark so it reads on the light dashboard */
+.vplay{background:rgba(20,20,22,.72);color:#fff;box-shadow:none}.vplay:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px rgba(20,20,22,.9)}
+
+/* fix3: phone cut is 4:5 in portrait; a phone on its side keeps the 16:10 desktop cut */
+@media (max-width:760px) and (orientation:portrait){.film.web{aspect-ratio:4/5}}@media (max-width:760px) and (orientation:landscape){.film.web{aspect-ratio:16/10}}
+
+/* fix3: .lead = 8 columns of the 12-col grid (8*74+7*24 = 760px at 1152) */
+.wrap .lead,:lang(en) .wrap .lead{max-width:760px}
 </style>
 </head>
 <body>
@@ -528,55 +285,60 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 
     <div class="intro">
       <h1 data-en="Alif partner dashboard">Кабинет партнёра Alif</h1>
-      <p data-en="I redesigned the bank's partner dashboard for managing products and orders on the Alif Shop marketplace.">Сделала редизайн кабинета партнёров банка для управления товарами и заказами на маркетплейсе Alif Shop.</p>
+      <p data-en="I redesigned the bank’s partner dashboard for managing products and orders on the Alif Shop marketplace.">Сделала редизайн кабинета партнёров банка для управления товарами и заказами на маркетплейсе Alif Shop.</p>
     </div>
 
-    <div class="card film web"><video src="alif-flow4-ru.mp4?v=1230f" poster="poster-flow4-ru.jpg?v=1230f" autoplay muted loop playsinline aria-label="Партнёр открывает заявку и назначает курьера, курьер получает заказ на телефоне и выдаёт товар по коду клиента, в кабинете партнёра статус меняется на «Доставлено»" data-en-aria="The partner opens the request and assigns a courier, the courier gets the order on the phone and hands the item over with the customer code, the partner dashboard shows Delivered" data-en-src="alif-flow4-en.mp4?v=1230f" data-en-poster="poster-flow4-en.jpg?v=1230f"></video></div>
+    <div class="card film web" data-film><video autoplay muted loop playsinline poster="poster-flow7-ru.jpg?v=1231c" data-poster="poster-flow7-ru.jpg?v=1231c" data-poster-en="poster-flow7-en.jpg?v=1231c" data-poster-m="poster-flow7m-ru.jpg?v=1231c" data-poster-m-en="poster-flow7m-en.jpg?v=1231c" aria-label="Партнёр открывает заявку и назначает курьера, курьер получает заказ на телефоне и выдаёт товар по коду покупателя, в кабинете партнёра статус меняется на «Доставлено»" data-en-aria="The partner opens the request and assigns a courier, the courier gets the order on the phone and hands the item over with the customer’s code, the partner dashboard shows Delivered"><source media="(max-width:760px) and (orientation:portrait)" src="alif-flow7m-ru.mp4?v=1231c" data-en-src="alif-flow7m-en.mp4?v=1231c" type="video/mp4"><source src="alif-flow7-ru.mp4?v=1231c" data-en-src="alif-flow7-en.mp4?v=1231c" type="video/mp4"></video><button type="button" class="vplay" aria-label="Запустить ролик"><svg class="i-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.4 0-1.8l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><script>(function(){var f=document.currentScript.parentNode,v=f.querySelector('video');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.autoplay=false}})()</script></div>
     <div class="facts">
       <div><span class="mono" data-en="Role">Роль</span><b data-en="Product designer">Продуктовый дизайнер</b></div>
-      <div><span class="mono" data-en="Who it's for">Для кого</span><b data-en="Alif Shop partner stores">Магазины‑партнёры Alif Shop</b></div>
+      <div><span class="mono" data-en="Who it’s for">Для кого</span><b data-en="Alif Shop partner stores">Магазины‑партнёры Alif Shop</b></div>
       <div><span class="mono" data-en="Status">Статус</span><b data-en="Shipped and in use">Внедрён и используется</b></div>
     </div>
   </div>
 
   <section><div class="wrap">
     <div class="res3">
-      <h2 data-en="Project impact">Эффект проекта</h2>
+      <h2 data-en="What the project delivered">Что дал проект</h2>
       <div class="res2">
-        <div class="r2"><span class="mono" data-en="For the partner">Для партнёра</span><ul><li data-en="Partners run orders from request to handover without the bank">Партнёр ведёт заказ от заявки до выдачи без участия банка</li><li data-en="Tracks GMV and exports it for any period">Отслеживает GMV (товарооборот) и выгружает его за любой период</li></ul></div>
-        <div class="r2"><span class="mono" data-en="For the bank">Для банка</span><ul><li data-en="Growth in CR from request to issued installment">Рост CR заявки в выданную рассрочку</li><li data-en="Lower cost to serve per order">Снижение cost to serve на заказ</li></ul></div>
+        <div class="r2"><span class="mono" data-en="For the partner">Для партнёра</span><ul><li data-en="Runs an order from request to handover without the bank">Ведёт заказ от заявки до выдачи без участия банка</li><li data-en="Orders, products, prices and the chat with the bank in one dashboard">Заказы, товары, цены и чат с банком в одном кабинете</li></ul></div>
+        <div class="r2"><span class="mono" data-en="For the bank">Для банка</span><ul><li data-en="Higher share of orders without the bank’s involvement">Рост доли заказов без участия банка</li><li data-en="Lower cost to serve per order">Снижение cost to serve на заказ</li><li data-en="Higher CR (conversion from request to issued installment)">Рост CR (конверсия заявки в выданную рассрочку)</li></ul><p class="r2note" data-en="Expected impact. We’re measuring the results.">Ожидаемый эффект. Результаты замеряем.</p></div>
       </div>
     </div>
   
     <h2 data-en="Key screens">Ключевые экраны</h2>
     <div class="card"><div class="web"><div class="cmp" data-cmp>
-      <img src="delivery-res.png?v=1231c" alt="Доставка и самовывоз" data-en-alt="Delivery and pickup" data-en-src="delivery-res-en.png?v=1231c">
-      <div class="wfw"><img src="wf-delivery.png?v=1130b" alt=""></div>
+      <img src="delivery-res.png?v=1231t" alt="Доставка и самовывоз" data-en-alt="Delivery and pickup" data-en-src="delivery-res-en.png?v=1231t">
+      <div class="wfw"><img src="wf-delivery.png?v=1231t" alt=""></div>
       <span class="tl" data-en="Wireframe">Вайрфрейм</span><span class="tr" data-en="Result">Результат</span><div class="h"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Сравнить вайрфрейм и результат: доставка и самовывоз" data-en-aria="Compare wireframe and result: delivery and pickup">
+      <input type="range" min="0" max="100" value="22" aria-label="Сравнить вайрфрейм и результат: доставка и самовывоз" data-en-aria="Compare wireframe and result: delivery and pickup">
+      <button type="button" class="cmp-zoom" aria-label="Открыть крупно: доставка и самовывоз" data-en-aria="Open full size: delivery and pickup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4"/></svg></button>
     </div></div></div>
     <div class="grid2">
       <div class="card"><div class="web"><div class="cmp" data-cmp>
-      <img src="order-detail-res.png?v=1231p" alt="Заявка" data-en-alt="Request" data-en-src="order-detail-res-en.png?v=1231p">
-      <div class="wfw"><img src="wf-order-detail.png?v=1130b" alt=""></div>
+      <img src="order-detail-res.png?v=1231t" alt="Заявка" data-en-alt="Request" data-en-src="order-detail-res-en.png?v=1231t">
+      <div class="wfw"><img src="wf-order-detail.png?v=1231t" alt=""></div>
+      <span class="tl" data-en="Wireframe">Вайрфрейм</span><span class="tr" data-en="Result">Результат</span>
       <div class="h"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Сравнить вайрфрейм и результат: заявка" data-en-aria="Compare wireframe and result: request">
+      <input type="range" min="0" max="100" value="22" aria-label="Сравнить вайрфрейм и результат: заявка" data-en-aria="Compare wireframe and result: request">
+      <button type="button" class="cmp-zoom" aria-label="Открыть крупно: заявка" data-en-aria="Open full size: request"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4"/></svg></button>
     </div></div></div>
       <div class="card"><div class="web"><div class="cmp" data-cmp>
-      <img src="price-insight-res.png?v=1231k" alt="Цены в других магазинах" data-en-alt="Prices in other stores" data-en-src="price-insight-res-en.png?v=1231k">
-      <div class="wfw"><img src="wf-price-insight.png?v=1130b" alt=""></div>
+      <img src="price-insight-res.png?v=1231t" alt="Цены в других магазинах" data-en-alt="Prices in other stores" data-en-src="price-insight-res-en.png?v=1231t">
+      <div class="wfw"><img src="wf-price-insight.png?v=1231t" alt=""></div>
+      <span class="tl" data-en="Wireframe">Вайрфрейм</span><span class="tr" data-en="Result">Результат</span>
       <div class="h"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Сравнить вайрфрейм и результат: цены в других магазинах" data-en-aria="Compare wireframe and result: prices in other stores">
+      <input type="range" min="0" max="100" value="22" aria-label="Сравнить вайрфрейм и результат: цены в других магазинах" data-en-aria="Compare wireframe and result: prices in other stores">
+      <button type="button" class="cmp-zoom" aria-label="Открыть крупно: цены в других магазинах" data-en-aria="Open full size: prices in other stores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4"/></svg></button>
     </div></div></div>
     </div>
   </div></section>
 
   <div class="wrap" id="deepwrap">
-    <div class="more"><button class="btn plus" id="breakdown" aria-expanded="false" onclick="toggleDeep()"><span class="lbl">Разбор кейса</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <div class="more"><button class="btn plus" id="breakdown" aria-expanded="false" aria-controls="deep" onclick="toggleDeep()"><span class="lbl">Разбор кейса</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
 
-    <div class="deep"><div>
+    <div class="deep" id="deep" inert><div>
       <section>
-        <p class="opening" data-en="Alif, the largest bank in Tajikistan with 2M+ active customers, follows Islamic banking principles. On its own marketplace, Alif Shop, the bank finances purchases in installments, while partner stores process orders and hand items over to customers.">Alif, крупнейший банк Таджикистана с 2&nbsp;млн+ активных клиентов, работает по принципам исламского банкинга. На собственном маркетплейсе Alif Shop банк финансирует покупки в рассрочку, а магазины‑партнёры обрабатывают заказы и выдают товары клиентам.</p>
+        <p class="opening" data-en="Alif, the largest bank in Tajikistan with 2M+ active customers, follows Islamic banking principles. On its own marketplace, Alif Shop, the bank finances purchases in installments, while partner stores process orders and hand items over to customers.">Alif, крупнейший банк Таджикистана с 2&nbsp;млн+ активных клиентов, работает по принципам исламского банкинга. На собственном маркетплейсе Alif Shop банк финансирует покупки в рассрочку, а магазины‑партнёры обрабатывают заказы и выдают товары покупателям.</p>
         <p class="opening" style="margin-top:-56px" data-en="I worked as the product designer. Together with a UX researcher, I ran the interviews and designed the dashboard structure, the scenarios, and the interface for web and mobile.">Я работала продуктовым дизайнером. Вместе с UX‑исследователем провела интервью, спроектировала структуру кабинета, сценарии и интерфейс веб‑ и мобильной версии.</p>
       </section>
 
@@ -587,8 +349,8 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 
       <section>
         <div class="kick"><h2 data-en="Research">Исследование</h2></div>
-        <p class="lead" data-en="We ran 17 in-depth interviews with moderators, partners and CDO managers.">Провели 17 глубинных интервью с модераторами, партнёрами и CDO‑менеджерами.</p>
-        <div class="st3"><span data-en="&lt;b&gt;8&lt;/b&gt;moderators"><b>8</b>модераторов</span><span data-en="&lt;b&gt;7&lt;/b&gt;partners"><b>7</b>партнёров</span><span data-en="&lt;b&gt;2&lt;/b&gt;CDO managers"><b>2</b>CDO‑менеджера</span></div>
+        <p class="lead" data-en="We ran 17 in-depth interviews with moderators, partners and remote service center (CDO) managers.">Провели 17 глубинных интервью с модераторами, партнёрами и менеджерами ЦДО (центра дистанционного обслуживания).</p>
+        <div class="st3"><span data-en="&lt;b&gt;8&lt;/b&gt;moderators"><b>8</b>модераторов</span><span data-en="&lt;b&gt;7&lt;/b&gt;partners"><b>7</b>партнёров</span><span data-en="&lt;b&gt;2&lt;/b&gt;CDO managers"><b>2</b>менеджера ЦДО</span></div>
         <div class="ig">
           <div class="ic"><span class="who" data-en="Partners">Партнёры</span><p data-en="Learn about a request only when the call center calls">Узнают о заявке только по&nbsp;звонку колл‑центра</p><p class="c" data-en="Issuing the installment gets delayed">Выдача рассрочки откладывается</p></div>
           <div class="ic"><span class="who" data-en="Partners">Партнёры</span><p data-en="Process orders on a terminal, and there are few terminals, with occasional failures">Оформляют на терминале, а терминалов мало и бывают сбои</p><p class="c" data-en="A canceled order means a lost installment">Отменённый заказ означает потерянную рассрочку</p></div>
@@ -596,28 +358,28 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
           <div class="ic w3"><span class="who" data-en="Moderators and partners">Модераторы и партнёры</span><p data-en="Re-enter products that are already on the marketplace">Товар с маркетплейса вводят заново</p><p class="c" data-en="Moderator time goes to repetitive work">Время модераторов уходит на повторы</p></div>
           <div class="ic w3"><span class="who" data-en="Partners">Партнёры</span><p data-en="Go to three different departments with questions">С вопросами идут в три разных отдела</p><p class="c" data-en="Support grows along with the number of stores">Поддержка растёт вместе с числом магазинов</p></div>
         </div>
-        <p class="lead" style="margin:24px 0 0" data-en="The main barrier was the partner's dependence on the bank. It drove up cost to serve (the bank's cost of handling an order) and lost conversion from request to issued installment. So we focused on self‑service for partners across orders and catalog, and left checks with the bank.">Главный барьер оказался в зависимости партнёра от банка. Из‑за неё рос cost to serve (затраты банка на обслуживание заказа) и терялась конверсия заявки в выданную рассрочку. Поэтому сделали упор на self‑service для партнёра в заказах и каталоге, а проверки оставили за банком.</p>
+        <p class="lead" style="margin:24px 0 0" data-en="The main barrier was the partner’s dependence on the bank. It drove up cost to serve (the bank’s cost of handling an order) and lost conversion from request to issued installment. So we focused on self‑service for partners across orders and catalog, and left checks with the bank.">Главный барьер оказался в зависимости партнёра от банка. Из‑за неё рос cost to serve (затраты банка на обслуживание заказа) и терялась конверсия заявки в выданную рассрочку. Поэтому сделали упор на self‑service для партнёра в заказах и каталоге, а проверки оставили за банком.</p>
       </section>
 
       <section>
         <div class="kick"><h2 data-en="Hypothesis">Гипотеза</h2></div>
         <div class="card hyp">
-          <p data-en="If partners run each order themselves from request to handover, the share of orders processed without the bank's involvement will grow, because orders stop waiting on the call center, terminals and operators. The bank then handles more orders with the same team. Cost to serve goes down, while cancellations and processing errors stay flat.">Если партнёр сам ведёт заказ от заявки до выдачи, доля заказов без участия банка вырастет, потому что заказ перестанет ждать колл‑центр, терминал и оператора. Тогда банк обслужит больше заказов той же командой. Cost to serve снизится, а отмены и ошибки оформления не вырастут.</p>
+          <p data-en="If partners run each order themselves from request to handover, the share of orders processed without the bank’s involvement will grow, because orders stop waiting on the call center, terminals and operators. The bank then handles more orders with the same team. Cost to serve goes down, while cancellations and processing errors stay flat.">Если партнёр сам ведёт заказ от заявки до выдачи, доля заказов без участия банка вырастет, потому что заказ перестанет ждать колл‑центр, терминал и оператора. Тогда банк обслужит больше заказов той же командой. Cost to serve снизится, а отмены и ошибки оформления не вырастут.</p>
           <div class="mini mflow"><span class="mp" data-en="Request to partner">Заявка партнёру</span><span class="ma">↓</span><span class="mp" data-en="Processing in the dashboard">Оформление в кабинете</span><span class="ma">↓</span><span class="mp on" data-en="Item handover">Выдача товара</span></div>
         </div>
-        <p class="lead" style="margin:24px 0 0" data-en="We tested the flow with a usability test on a clickable prototype. Partners went through 4 key flows from request to handover.">Проверили сценарий юзабилити‑тестом на кликабельном прототипе. Партнёры прошли 4 ключевых сценария от заявки до выдачи.</p>
+        <p class="lead" style="margin:24px 0 0" data-en="We discussed the solutions with partners as we designed them and checked them in hallway tests. In a usability test on a clickable prototype, partners went through four key flows from request to handover.">Решения обсуждали с партнёрами по ходу проектирования и проверяли на коридорных тестах. Четыре ключевых сценария от заявки до выдачи партнёры прошли в юзабилити‑тесте на кликабельном прототипе.</p>
       
       </section>
 
       <section>
         <div class="kick"><h2 data-en="Metric tree">Дерево метрик</h2></div>
-        <p class="lead" data-en="Business goal: more orders with the same team. Primary metric: share of orders without the bank's involvement. The second branch: cost to serve. Guardrails: cancellations and processing errors must not grow.">Цель бизнеса: больше заказов той же командой. Главная метрика: доля заказов без участия банка. Вторая ветка: cost to serve. Защитные метрики: отмены и ошибки оформления не должны расти.</p>
+        <p class="lead" data-en="Business goal: more orders with the same team. Primary metric: share of orders without the bank’s involvement. The second branch: cost to serve. Guardrails: cancellations and processing errors must not grow.">Цель бизнеса: больше заказов той же командой. Главная метрика: доля заказов без участия банка. Вторая ветка: cost to serve. Защитные метрики: отмены и ошибки оформления не должны расти.</p>
         <div class="card treebox"><div class="ia" id="tree">
           <svg class="lines" id="lines" aria-hidden="true"></svg>
           <div class="ia-root"><span class="pill root" id="t-root" data-en="More orders with the same team">Больше заказов той же командой</span></div>
           <div class="ia-groups">
-            <div class="grp"><span class="pill l2 main" id="t-nsm" data-en="Share of orders without the bank's involvement">Доля заказов без участия банка</span>
-              <div class="kids"><span class="pill" id="t-a1" data-en="Time to first response">Время до первой реакции</span><span class="pill" id="t-a2" data-en="Share of orders without a terminal">Доля заказов без терминала</span><span class="pill" id="t-a3" data-en="Orders marked as handed over">Заказы с отметкой выдачи</span></div></div>
+            <div class="grp"><span class="pill l2 main" id="t-nsm" data-en="Share of orders without the bank’s involvement">Доля заказов без участия банка</span>
+              <div class="kids"><span class="pill" id="t-a1" data-en="Time to first response">Время до первой реакции</span><span class="pill" id="t-a2" data-en="Share of orders without a terminal">Доля заказов без терминала</span><span class="pill" id="t-a3" data-en="Share of orders marked as handed over">Доля заказов с отметкой выдачи</span></div></div>
             <div class="grp"><span class="pill l2" id="t-g" data-en="Cost to serve per order">Cost to serve на заказ</span>
               <div class="kids"><span class="pill" id="t-c1" data-en="Tickets per 100 orders">Обращения на 100 заказов</span><span class="pill" id="t-c2" data-en="Partners per moderator">Партнёров на модератора</span></div></div>
           </div>
@@ -627,35 +389,36 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
       <section>
         <div class="kick"><h2 data-en="Solutions">Решения</h2></div>
         <div class="sol2">
-          <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Wait for a call from the call center">Ждут звонка колл‑центра</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Request in notifications, opens in one click">Заявка в уведомлениях, открывается в один клик</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Conversion from request to issued installment">CR заявки в выданную рассрочку</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
-          <p class="sdesc" data-en="Partners learned about a request only from a call center call, which delayed the installment. We introduced notifications about new requests, and now the partner opens a request in one click.">Партнёры узнавали о заявке только по звонку колл‑центра, и выдача рассрочки откладывалась. Внедрили уведомления о новых заявках, и теперь партнёр открывает заявку в один клик.</p>
-          <div class="smed"><div class="card"><div class="shot"><img src="notifications-ru.webp?v=1231k" alt="Уведомления" data-en-alt="Notifications" loading="lazy" data-en-src="notifications-en.webp?v=1231k"></div></div></div>
+          <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Wait for a call from the call center">Ждут звонка колл‑центра</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Request in notifications, opens in one click">Заявка в уведомлениях, открывается в один клик</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Time to first response">Время до первой реакции</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
+          <p class="sdesc" data-en="While partners waited for the call, the installment was delayed. Now a new request lands in notifications, and the partner opens it in one click.">Пока партнёр ждал звонка, выдача рассрочки откладывалась. Теперь новая заявка приходит в уведомления, и партнёр открывает её в один клик.</p>
+          <div class="smed"><div class="card"><div class="shot"><img src="notifications-ru.webp?v=1231t" alt="Уведомления" data-en-alt="Notifications" loading="lazy" data-en-src="notifications-en.webp?v=1231t"></div></div></div>
         </div>
         <div class="sol2">
           <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Few terminals, with occasional failures">Мало терминалов, бывают сбои</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Installment processing in the admin panel">Оформление рассрочки в админ‑панели</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Share of orders without a terminal">Доля заказов без терминала</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
-          <p class="sdesc" data-en="Installments were processed on a bank terminal in the store. There weren't enough terminals, and when a terminal failed, the order was canceled along with the installment. We moved processing to the admin panel, and now the customer signs the installment with an SMS code right in the request.">Рассрочку оформляли на терминале банка в магазине. Терминалов не хватало, а при сбое терминала заказ отменялся вместе с рассрочкой. Перенесли оформление в админ‑панель, и теперь клиент подписывает рассрочку кодом из SMS прямо в заявке.</p>
-          <div class="smed"><div class="fp fp-web fpw3" data-fp><div class="fp-track"><div class="fp-in"><div class="fp-fr" data-id="w1"><div class="fp-lb"><span class="fp-nm" data-en="Customer code">Код клиента</span></div><div class="fp-img"><img src="flow-w1-ru.webp?v=1231p" alt="Ввод кода клиента" data-en-alt="Entering the customer's code" loading="lazy" data-en-src="flow-w1-en.webp?v=1231p"><i class="fp-hot" data-to="w2" style="left:5%;top:72%;width:90%;height:9.6%"></i></div></div><div class="fp-fr" data-id="w2"><div class="fp-lb"><span class="fp-nm" data-en="Code entered">Код введён</span></div><div class="fp-img"><img src="flow-w2-ru.webp?v=1231p" alt="Код введён, можно подписать" data-en-alt="Code entered, ready to sign" loading="lazy" data-en-src="flow-w2-en.webp?v=1231p"><i class="fp-hot" data-to="w3" style="left:79%;top:85.1%;width:15.6%;height:6.7%"></i></div></div><div class="fp-fr" data-id="w3"><div class="fp-lb"><span class="fp-nm" data-en="Installment issued">Рассрочка оформлена</span></div><div class="fp-img"><img src="flow-w3-ru.webp?v=1231p" alt="Рассрочка оформлена" data-en-alt="Installment issued" loading="lazy" data-en-src="flow-w3-en.webp?v=1231p"></div></div></div></div></div></div><div class="smed lanes2"><div class="fp fp-mob" data-fp><div class="fp-track"><div class="fp-sec"><span class="fp-seclb" data-en="Store admin">Админ магазина</span><div class="fp-row"><div class="fp-cell"><div class="fp-fr" data-id="m1"><div class="fp-lb"><span class="fp-nm" data-en="Choosing a courier">Выбор курьера</span></div><div class="fp-img"><img src="flow-m1-ru.webp?v=1231p" alt="Выбор курьера" data-en-alt="Choosing a courier" loading="lazy" data-en-src="flow-m1-en.webp?v=1231p"><i class="fp-hot" data-to="m2" style="left:5.1%;top:89.3%;width:89.4%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="m2"><div class="fp-lb"><span class="fp-nm" data-en="Courier assigned">Курьер назначен</span></div><div class="fp-img"><img src="flow-m2-ru.webp?v=1231p" alt="Курьер назначен" data-en-alt="Courier assigned" loading="lazy" data-en-src="flow-m2-en.webp?v=1231p"><i class="fp-hot card" data-to="m3" style="left:4.1%;top:38.6%;width:91.8%;height:30.6%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="m3"><div class="fp-lb"><span class="fp-nm" data-en="Courier at the customer">Курьер у клиента</span></div><div class="fp-img"><img src="flow-m3-ru.webp?v=1231p" alt="Где курьер, связь с курьером и клиентом" data-en-alt="Courier location and contacts" loading="lazy" data-en-src="flow-m3-en.webp?v=1231p"><i class="fp-hot" data-to="m4" style="left:4.1%;top:31.5%;width:91.8%;height:8.5%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="m4"><div class="fp-lb"><span class="fp-nm" data-en="Resolving the issue">Решение по проблеме</span></div><div class="fp-img"><img src="flow-m4-ru.webp?v=1231p" alt="Решение проблемы: скидка, замена или перенос" data-en-alt="Resolving an issue: discount, replacement or rescheduling" loading="lazy" data-en-src="flow-m4-en.webp?v=1231p"><i class="fp-hot" data-to="m5" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="m5"><div class="fp-lb"><span class="fp-nm" data-en="Handed over with the customer's code">Выдан по коду клиента</span></div><div class="fp-img"><img src="flow-m5-ru.webp?v=1231p" alt="Карточка выданного товара" data-en-alt="Handed-over item" loading="lazy" data-en-src="flow-m5-en.webp?v=1231p"></div></div></div></div></div></div></div><div class="fp fp-mob" data-fp><div class="fp-track"><div class="fp-sec"><span class="fp-seclb" data-en="Courier">Курьер</span><div class="fp-row"><div class="fp-cell"><div class="fp-fr" data-id="c1"><div class="fp-lb"><span class="fp-nm" data-en="New order">Новый заказ</span></div><div class="fp-img"><img src="flow-c1-ru.webp?v=1231p" alt="Новый заказ у курьера" data-en-alt="New order for the courier" loading="lazy" data-en-src="flow-c1-en.webp?v=1231p"><i class="fp-hot" data-to="c2" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c2"><div class="fp-lb"><span class="fp-nm" data-en="Pick up at the store">Забрать в магазине</span></div><div class="fp-img"><img src="flow-c2-ru.webp?v=1231p" alt="Курьер забирает заказ" data-en-alt="The courier picks up the order" loading="lazy" data-en-src="flow-c2-en.webp?v=1231p"><i class="fp-hot" data-to="c3" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c3"><div class="fp-lb"><span class="fp-nm" data-en="At the customer">У клиента</span></div><div class="fp-img"><img src="flow-c3-ru.webp?v=1231p" alt="Курьер у клиента" data-en-alt="The courier is at the customer" loading="lazy" data-en-src="flow-c3-en.webp?v=1231p"><i class="fp-hot" data-to="c4" style="left:4.1%;top:82.5%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c4"><div class="fp-lb"><span class="fp-nm" data-en="Report an issue">Сообщить о проблеме</span></div><div class="fp-img"><img src="flow-c4-ru.webp?v=1231p" alt="Курьер сообщает о проблеме" data-en-alt="The courier reports an issue" loading="lazy" data-en-src="flow-c4-en.webp?v=1231p"><i class="fp-hot" data-to="c5" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c5"><div class="fp-lb"><span class="fp-nm" data-en="Sending the code">Отправка кода</span></div><div class="fp-img"><img src="flow-c5-ru.webp?v=1231p" alt="Курьер отправляет код клиенту" data-en-alt="The courier sends the code to the customer" loading="lazy" data-en-src="flow-c5-en.webp?v=1231p"><i class="fp-hot" data-to="c6" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c6"><div class="fp-lb"><span class="fp-nm" data-en="Customer code">Код клиента</span></div><div class="fp-img"><img src="flow-c6-ru.webp?v=1231p" alt="Курьер вводит код клиента" data-en-alt="The courier enters the customer's code" loading="lazy" data-en-src="flow-c6-en.webp?v=1231p"><i class="fp-hot" data-to="c7" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c7"><div class="fp-lb"><span class="fp-nm" data-en="Delivered">Доставлено</span></div><div class="fp-img"><img src="flow-c7-ru.webp?v=1231p" alt="Заказ доставлен" data-en-alt="Order delivered" loading="lazy" data-en-src="flow-c7-en.webp?v=1231p"></div></div></div></div></div></div></div></div>
+          <p class="sdesc" data-en="When a terminal failed, the order was canceled along with the installment. Now the customer signs the installment with an SMS code right in the request.">При сбое терминала заказ отменялся вместе с рассрочкой. Теперь покупатель подписывает рассрочку кодом из SMS прямо в заявке.</p>
+          <div class="smed"><div class="fp fp-web fpw3" data-fp><div class="fp-track"><div class="fp-in"><div class="fp-fr" data-id="w1"><div class="fp-img"><img src="flow-w1-ru.webp?v=1231t" alt="Ввод кода подписания" data-en-alt="Entering the signing code" loading="lazy" data-en-src="flow-w1-en.webp?v=1231t"><i class="fp-hot" data-to="w2" style="left:5%;top:72%;width:90%;height:9.6%"></i></div></div><div class="fp-fr" data-id="w2"><div class="fp-img"><img src="flow-w2-ru.webp?v=1231t" alt="Код введён, можно подписать" data-en-alt="Code entered, ready to sign" loading="lazy" data-en-src="flow-w2-en.webp?v=1231t"><i class="fp-hot" data-to="w3" style="left:79%;top:85.1%;width:15.6%;height:6.7%"></i></div></div><div class="fp-fr" data-id="w3"><div class="fp-img"><img src="flow-w3-ru.webp?v=1231t" alt="Рассрочка оформлена" data-en-alt="Installment issued" loading="lazy" data-en-src="flow-w3-en.webp?v=1231t"></div></div></div></div></div></div>
         </div>
         <div class="sol2">
-          <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Products get entered again">Товар вводят заново</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Adding from an existing listing">Добавление из готовой карточки</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Product time to market">Time to market товара</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
-          <p class="sdesc" data-en="Moderators re-entered products already sold on Alif Shop. We introduced adding from an existing listing, and now the partner fills in only the price, stock and terms, 2 steps instead of 4. Next to it they see this product's prices in other stores.">Модераторы заново вводили товары, которые уже продаются на Alif Shop. Внедрили добавление из готовой карточки, и теперь партнёр заполняет только цену, остаток и условия, 2 шага вместо 4. Рядом он видит цены на этот товар в других магазинах.</p>
-          <div class="smed"><div class="grid2" style="grid-template-columns:1fr 1fr;margin-top:0"><div class="card"><div class="shot"><img src="product-search-ru.webp?v=1231k" alt="Поиск готовой карточки" data-en-alt="Search for an existing listing" loading="lazy" data-en-src="product-search-en.webp?v=1231k"></div></div><div class="card"><div class="shot"><img src="price-insight-ru.webp?v=1231k" alt="Цены в других магазинах" data-en-alt="Prices in other stores" loading="lazy" data-en-src="price-insight-en.webp?v=1231k"></div></div></div></div>
+          <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Couriers call operators to mark a delivery">Курьеры звонят операторам, чтобы отметить доставку</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Courier delivery">Доставка курьером</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Share of orders marked as handed over">Доля заказов с отметкой выдачи</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
+          <p class="sdesc" data-en="Now the partner assigns a courier in the dashboard, while the courier sees the order on the phone and marks the handover with the customer’s code. If something goes wrong, the courier reports it, and the partner picks a discount, a replacement or a new delivery slot.">Теперь партнёр назначает курьера в кабинете, а курьер видит заказ в телефоне и отмечает выдачу по коду покупателя. Если с заказом проблема, курьер сообщает о ней, и партнёр сам выбирает скидку, замену или перенос.</p>
+          <div class="smed lanes2"><div class="fp fp-mob" data-fp><div class="fp-track"><div class="fp-sec"><span class="fp-seclb" data-en="Partner">Партнёр</span><div class="fp-row"><div class="fp-cell"><div class="fp-fr" data-id="m1"><div class="fp-img"><img src="flow-m1-ru.webp?v=1231t" alt="Выбор курьера" data-en-alt="Choosing a courier" loading="lazy" data-en-src="flow-m1-en.webp?v=1231t"><i class="fp-hot" data-to="m2" style="left:5.1%;top:89.3%;width:89.4%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="m2"><div class="fp-img"><img src="flow-m2-ru.webp?v=1231t" alt="Курьер назначен" data-en-alt="Courier assigned" loading="lazy" data-en-src="flow-m2-en.webp?v=1231t"><i class="fp-hot card" data-to="m3" style="left:4.1%;top:38.6%;width:91.8%;height:30.6%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="m3"><div class="fp-img"><img src="flow-m3-ru.webp?v=1231t" alt="Где курьер, связь с курьером и покупателем" data-en-alt="Courier location and contacts" loading="lazy" data-en-src="flow-m3-en.webp?v=1231t"><i class="fp-hot" data-to="m4" style="left:4.1%;top:31.5%;width:91.8%;height:8.5%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="m4"><div class="fp-img"><img src="flow-m4-ru.webp?v=1231t" alt="Решение проблемы: скидка, замена или перенос" data-en-alt="Resolving an issue: discount, replacement or rescheduling" loading="lazy" data-en-src="flow-m4-en.webp?v=1231t"><i class="fp-hot" data-to="m5" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="m5"><div class="fp-img"><img src="flow-m5-ru.webp?v=1231t" alt="Заявка доставлена по коду покупателя" data-en-alt="Request delivered with the customer code" loading="lazy" data-en-src="flow-m5-en.webp?v=1231t"></div></div></div></div></div></div></div><div class="fp fp-mob" data-fp><div class="fp-track"><div class="fp-sec"><span class="fp-seclb" data-en="Courier">Курьер</span><div class="fp-row"><div class="fp-cell"><div class="fp-fr" data-id="c1"><div class="fp-img"><img src="flow-c1-ru.webp?v=1231t" alt="Новый заказ у курьера" data-en-alt="New order for the courier" loading="lazy" data-en-src="flow-c1-en.webp?v=1231t"><i class="fp-hot" data-to="c2" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c2"><div class="fp-img"><img src="flow-c2-ru.webp?v=1231t" alt="Курьер забирает заказ" data-en-alt="The courier picks up the order" loading="lazy" data-en-src="flow-c2-en.webp?v=1231t"><i class="fp-hot" data-to="c3" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c3"><div class="fp-img"><img src="flow-c3-ru.webp?v=1231t" alt="Курьер у покупателя" data-en-alt="The courier is at the customer" loading="lazy" data-en-src="flow-c3-en.webp?v=1231t"><i class="fp-hot" data-to="c4" style="left:4.1%;top:82.5%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c4"><div class="fp-img"><img src="flow-c4-ru.webp?v=1231t" alt="Курьер сообщает о проблеме" data-en-alt="The courier reports an issue" loading="lazy" data-en-src="flow-c4-en.webp?v=1231t"><i class="fp-hot" data-to="c5" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c5"><div class="fp-img"><img src="flow-c5-ru.webp?v=1231t" alt="Курьер отправляет код покупателю" data-en-alt="The courier sends the code to the customer" loading="lazy" data-en-src="flow-c5-en.webp?v=1231t"><i class="fp-hot" data-to="c6" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c6"><div class="fp-img"><img src="flow-c6-ru.webp?v=1231t" alt="Курьер вводит код покупателя" data-en-alt="The courier enters the customer’s code" loading="lazy" data-en-src="flow-c6-en.webp?v=1231t"><i class="fp-hot" data-to="c7" style="left:4.1%;top:89.6%;width:91.8%;height:6.2%"></i></div></div></div><div class="fp-cell"><div class="fp-fr" data-id="c7"><div class="fp-img"><img src="flow-c7-ru.webp?v=1231t" alt="Доставлено по коду покупателя" data-en-alt="Delivered with the customer code" loading="lazy" data-en-src="flow-c7-en.webp?v=1231t"></div></div></div></div></div></div></div></div>
+        </div>
+        <div class="sol2">
+          <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Products get entered again">Товар вводят заново</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Adding from an existing listing">Добавление из готовой карточки</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Partners per moderator">Партнёров на модератора</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
+          <p class="sdesc" data-en="Products already sold on Alif Shop no longer get entered from scratch. The partner picks an existing listing and fills in only the price, stock and terms, 2 steps instead of 4. Next to it they see this product’s prices in other stores. Moderation stays, but it’s simplified for an existing listing.">Товары, которые уже продаются на Alif Shop, больше не вводят заново. Партнёр выбирает готовую карточку и заполняет только цену, остаток и условия, 2 шага вместо 4. Рядом он видит цены на этот товар в других магазинах. Модерация осталась, но для готовой карточки она упрощённая.</p>
+          <div class="smed"><div class="card"><div class="shot"><img src="product-search-ru.webp?v=1231t" alt="Поиск готовой карточки" data-en-alt="Search for an existing listing" loading="lazy" data-en-src="product-search-en.webp?v=1231t"></div></div></div>
         </div>
         <div class="sol2">
           <div class="flow"><div class="nd n1"><span class="l" data-en="Pain">Боль</span><span class="x" data-en="Questions scattered across three departments">Вопросы раскиданы по трём отделам</span></div><div class="nd n2"><span class="l" data-en="Solution">Решение</span><span class="x" data-en="Chats with the bank in the dashboard">Чаты с банком внутри кабинета</span></div><div class="nd n3"><span class="l" data-en="Metric">Метрика</span><span class="x" data-en="Tickets per 100 orders">Обращения на 100 заказов</span></div><i class="wire w1"></i><i class="wire w2"></i></div>
-          <p class="sdesc" data-en="Partners took questions about orders, delivery and products to three different departments. We introduced chats in the dashboard, and now support, delivery and moderation answer in one section. Each conversation is tied to an order, with its number, status and customer right in the chat, so the partner doesn't have to explain which order it's about.">С вопросами по заказам, доставке и товарам партнёры ходили в три разных отдела. Внедрили чаты в кабинете, и теперь поддержка, доставка и модерация отвечают в одном разделе. Каждая переписка привязана к заказу, номер, статус и покупатель видны прямо в чате, поэтому партнёру не нужно объяснять, о каком заказе речь.</p>
-          <div class="smed"><div class="card chatpair"><img class="cweb" src="chat-ru.webp?v=1231p" alt="Чаты и поддержка" data-en-alt="Chats and support" loading="lazy" data-en-src="chat-en.webp?v=1231p"></div></div>
+          <p class="sdesc" data-en="Now support, delivery and moderation answer in one section of the dashboard. Each conversation is tied to an order, with its number, status and customer right in the chat, so the partner doesn’t have to explain which order it’s about.">Теперь поддержка, доставка и модерация отвечают в одном разделе кабинета. Каждая переписка привязана к заказу, номер, статус и покупатель видны прямо в чате, поэтому партнёру не нужно объяснять, о каком заказе речь.</p>
+          <div class="smed"><div class="card chatpair"><img class="cweb" src="chat-ru.webp?v=1231t" alt="Чаты и поддержка" data-en-alt="Chats and support" loading="lazy" data-en-src="chat-en.webp?v=1231t"></div></div>
         </div>
       </section>
 
       <section>
-        <div class="kick"><h2 data-en="Key points">Коротко о главном</h2></div>
-        <div class="fx">
-          <div class="card"><h3 data-en="For the partner">Для партнёра</h3><ul><li data-en="Self‑service from request to handover, without the bank.">Self‑service от заявки до выдачи, без участия банка.</li><li data-en="Orders, products, prices and the chat with the bank in one dashboard.">Заказы, товары, цены и чат с банком в одном кабинете.</li><li data-en="Shorter lead time (from request to handover) thanks to the mobile version of the dashboard.">Ниже lead time (время от заявки до выдачи) за счёт мобильной версии кабинета.</li><li data-en="GMV tracking with export for any period.">Контроль GMV (товарооборот) с выгрузкой за любой период.</li></ul></div>
-          <div class="card b"><h3 data-en="For the bank">Для банка</h3><ul><li data-en="Higher CR from request to issued installment.">Выше CR заявки в выданную рассрочку.</li><li data-en="Lower cost to serve per order.">Ниже cost to serve на заказ.</li><li data-en="More orders with the same support team.">Больше заказов той же командой сопровождения.</li></ul></div>
-        </div>
+        <div class="kick"><h2 data-en="After launch">После запуска</h2></div>
         <div class="bento sumb">
-          <div class="bc"><span class="mono" data-en="Outcome">Итог</span><p data-en="We launched the dashboard, and now partners run orders from request to handover themselves. More details and metrics in the interview.">Запустили кабинет, и теперь партнёры сами ведут заказ от заявки до выдачи. Подробнее с деталями и метриками на интервью.</p></div>
+          <div class="bc"><span class="mono" data-en="What we checked">Что проверяли</span><p data-en="We count the share of orders without the bank’s involvement against all orders where the partner can complete the flow on their own, including canceled ones. The bank’s credit checks aren’t part of the count. I’ll walk through the other metrics in the interview.">Долю заказов без участия банка считаем от всех заказов, где партнёр может пройти сценарий сам, включая отменённые. Кредитные проверки банка в расчёт не входят. Остальные метрики разберу на интервью.</p></div>
           <div class="bc"><span class="mono" data-en="Next">Дальше</span><p data-en="Bulk-edit prices, gifts, and stock in the catalog, and hide outdated products automatically.">Массово менять цены, подарки и остатки в каталоге и автоматически скрывать устаревшие товары.</p></div>
         </div>
       </section>
@@ -669,7 +432,7 @@ h2{margin:0 0 14px;font:400 20px/1.3 Geist;letter-spacing:-.01em}
 <script>
 // compare sliders
 document.querySelectorAll('[data-cmp]').forEach(c=>{const inp=c.querySelector('input');const set=v=>c.style.setProperty('--x',v+'%');inp.addEventListener('input',()=>set(inp.value));
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();let t0=null;const st=t=>{if(!t0)t0=t;const k=(t-t0)/1600;if(k>1){set(50);inp.value=50;return}set(50+18*Math.sin(k*Math.PI*2)*(1-k));requestAnimationFrame(st)};requestAnimationFrame(st)}})},{threshold:.2});io.observe(c);}});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();let t0=null;const st=t=>{if(!t0)t0=t;const k=(t-t0)/1600;if(k>1){set(22);inp.value=22;return}set(22+16*Math.sin(k*Math.PI*2)*(1-k));requestAnimationFrame(st)};requestAnimationFrame(st)}})},{threshold:.2});io.observe(c);}});
 // metric tree curves (IA style)
 function drawTree(){const tree=document.getElementById('tree'),svg=document.getElementById('lines');if(!tree||getComputedStyle(svg).display==='none')return;const R=tree.getBoundingClientRect();if(!R.width)return;
  const pt=(id,side)=>{const b=document.getElementById(id).getBoundingClientRect();return [side==='r'?b.right-R.left:b.left-R.left,b.top-R.top+b.height/2]};
@@ -680,7 +443,7 @@ function drawTree(){const tree=document.getElementById('tree'),svg=document.getE
  let h=dot('t-root');Object.keys(G).forEach(p=>{h+=link('t-root',p)+dot(p);G[p].forEach(c=>h+=link(p,c))});svg.innerHTML=h;}
 addEventListener('resize',drawTree);
 function setLbl(o){const en=typeof lang==='function'&&lang()==='en';document.querySelector('#breakdown .lbl').textContent=o?(en?'Hide breakdown':'Скрыть разбор'):(en?'Case breakdown':'Разбор кейса')}
-function setDeep(o){const w=document.getElementById('deepwrap');w.classList.toggle('open',o);document.getElementById('breakdown').setAttribute('aria-expanded',o);setLbl(o);setTimeout(drawTree,650);requestAnimationFrame(drawTree)}
+function setDeep(o){const w=document.getElementById('deepwrap');w.classList.toggle('open',o);const d=document.getElementById('deep');o?d.removeAttribute('inert'):d.setAttribute('inert','');d.querySelectorAll('[data-zoom]').forEach(z=>o?z.tabIndex=0:z.removeAttribute('tabindex'));document.getElementById('breakdown').setAttribute('aria-expanded',o);setLbl(o);setTimeout(drawTree,650);requestAnimationFrame(drawTree)}
 function toggleDeep(){setDeep(!document.getElementById('deepwrap').classList.contains('open'))}
 if(location.search.includes('open'))setDeep(true);
 setLbl(document.getElementById('deepwrap').classList.contains('open'));
@@ -736,14 +499,39 @@ document.querySelectorAll('[data-fp] .fp-track').forEach(t=>{let sx=0,sl=0,on=fa
  const end=()=>{on=false;t.classList.remove('drag')};t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end);
 });
 all();
-document.querySelectorAll('[data-proto]').forEach(pr=>{const ss=[...pr.querySelectorAll('.pt-s')],ts=[...pr.querySelectorAll('.pt-tab')];
- const rs=pr.querySelector('.pt-reset');const go=i=>{ss.forEach((s,k)=>s.classList.toggle('on',k===i));ts.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});rs&&rs.classList.toggle('off',i===0)};go(0);
- pr.addEventListener('click',e=>{let b=e.target.closest('[data-go],[data-i].pt-tab');if(!b&&matchMedia('(max-width:760px)').matches){const s=e.target.closest('.pt-s');b=s&&s.querySelector('.pt-hot')}if(!b)return;go(+(b.dataset.go??b.dataset.i))});});
+/* zoom: every screen opens full size; targets inside the closed breakdown get no tab stop (setDeep adds it on open) */
 const dlg=document.createElement('dialog');dlg.className='fp-zoom';dlg.innerHTML='<img alt="">';document.body.appendChild(dlg);
 dlg.addEventListener('click',()=>dlg.close());
-document.querySelectorAll('.fp-mob .fp-img,.fp-web .fp-img,.shot img,.chatpair .mph,.chatpair .cweb').forEach(f=>{if(f.matches('.chatpair .shot img'))return;f.tabIndex=0;f.setAttribute('role','button');const open=()=>{const i=f.tagName==='IMG'?f:f.querySelector('img');const z=dlg.querySelector('img');z.src=i.currentSrc||i.src;z.alt=i.alt;dlg.classList.toggle('web',!f.closest('.fp-mob')&&!f.classList.contains('mph'));dlg.showModal()};f.addEventListener('click',open);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+const show=(i,web)=>{const z=dlg.querySelector('img');z.src=i.currentSrc||i.src;z.alt=i.alt;dlg.classList.toggle('web',web);dlg.showModal();dlg.scrollLeft=0};
+document.querySelectorAll('.fp-mob .fp-img,.fp-web .fp-img,.shot img,.chatpair .cweb').forEach(f=>{f.dataset.zoom='';if(!f.closest('.deep[inert]'))f.tabIndex=0;f.setAttribute('role','button');const open=()=>show(f.tagName==='IMG'?f:f.querySelector('img'),!f.closest('.fp-mob'));f.addEventListener('click',open);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+document.querySelectorAll('.cmp-zoom').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(b.closest('.cmp').querySelector('img'),true)}));
 })();
-;(function(){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}})})();
+/* cover video: phone cut under 760 px through <source media>, poster per width and language;
+   with reduced motion it waits on its poster until the visitor presses play */
+;(function(){
+ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)'),MQ=window.matchMedia&&matchMedia('(max-width:760px) and (orientation:portrait)');
+ const en=()=>{try{return (typeof lang==='function'?lang():localStorage.getItem('lang'))==='en'}catch(e){return false}};
+ document.querySelectorAll('[data-film]').forEach(f=>{
+  const v=f.querySelector('video'),b=f.querySelector('.vplay');if(!v)return;
+  const ss=[...v.querySelectorAll('source')];
+  const key=()=>ss.map(s=>s.getAttribute('src')).join('|');
+  const poster=()=>{const m=MQ&&MQ.matches,e=en(),p=v.dataset[m?(e?'posterMEn':'posterM'):(e?'posterEn':'poster')];if(p&&v.getAttribute('poster')!==p)v.setAttribute('poster',p)};
+  const lbl=()=>{const on=!v.paused&&!v.ended;f.classList.toggle('is-playing',on);if(b)b.setAttribute('aria-label',on?(en()?'Pause video':'Остановить ролик'):(en()?'Play video':'Запустить ролик'))};
+  let manual=!!(RM&&RM.matches),loaded;
+  const start=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{manual=true;if(b)b.hidden=false;lbl()})};
+  const reload=()=>{const was=!v.paused;poster();v.load();loaded=key();if(!manual||was)start();lbl()};
+  const k0=key();
+  if(en())ss.forEach(s=>{if(s.dataset.enSrc){s.dataset.ruSrc=s.getAttribute('src');s.setAttribute('src',s.dataset.enSrc)}});
+  if(manual){v.removeAttribute('autoplay');v.autoplay=false;if(b)b.hidden=false}
+  poster();if(key()!==k0)v.load();loaded=key();
+  if(manual){try{v.pause()}catch(e){}if(v.played&&v.played.length)v.load()}else start(); // back to the poster if autoplay slipped through
+  lbl();
+  v.addEventListener('play',lbl);v.addEventListener('pause',lbl);
+  if(b)b.addEventListener('click',()=>{if(v.paused){manual=true;start()}else v.pause()});
+  document.addEventListener('langchange',()=>{if(key()!==loaded)reload();else{poster();lbl()}});
+  if(MQ){const h=()=>reload();MQ.addEventListener?MQ.addEventListener('change',h):MQ.addListener(h)}
+ });
+})();
 </script>
-</body>
+<script>(function(){var l=document.querySelector('.lanes2');if(!l||!('IntersectionObserver'in window))return;new IntersectionObserver(function(e){document.documentElement.classList.toggle('hide-guide',e[0].isIntersecting)},{threshold:0}).observe(l)})()</script><script>(function(){document.querySelectorAll('.lanes2 .fp-track').forEach(function(t){function u(){t.classList.toggle('more',t.scrollWidth-t.clientWidth-t.scrollLeft>4)}t.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})})()</script></body>
 </html>
